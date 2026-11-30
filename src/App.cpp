@@ -255,7 +255,22 @@ void App::showInventory() const
 
 int App::currentAttack() const
 {
-    return elixirTurns_ > 0 ? atk_ + elixirAttackBonus_ : atk_;
+    return atk_ + classAttackBonus() +
+           (elixirTurns_ > 0 ? elixirAttackBonus_ : 0);
+}
+
+int App::classAttackBonus() const
+{
+    switch (playerClass_)
+    {
+    case PlayerClass::Warrior:
+        return 0;
+    case PlayerClass::Mage:
+        return 2;
+    case PlayerClass::Archer:
+        return 1;
+    }
+    return 0;
 }
 
 void App::attackEnemy()

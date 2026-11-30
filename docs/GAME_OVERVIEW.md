@@ -40,8 +40,10 @@ Lupta se desfășoară pe ture. Jucătorul poate:
 Inamicii folosesc doar atacul simplu. Damage-ul obișnuit este calculat astfel:
 
 ```
-max(1, ATK - DEF)
+max(1, ATK + class bonus - DEF)
 ```
+
+Mage are +2 ATK, iar Archer +1 ATK la acest calcul.
 
 Jocul se termină cu **Game Over** când HP-ul lui Hero ajunge la zero.
 Victoria apare după înfrângerea Dragonului.

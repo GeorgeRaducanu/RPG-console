@@ -45,6 +45,7 @@ private:
     void clearEnemy();
     void gainXp(int amount);
     int currentAttack() const;
+    int classAttackBonus() const;
     int xpNeeded() const;
     const char* className() const;
 
