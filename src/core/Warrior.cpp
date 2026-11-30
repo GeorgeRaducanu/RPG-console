@@ -5,7 +5,7 @@ Character::Class Warrior::getClass() const
     return Class::Warrior;
 }
 
-const Stats& Warrior::getStats() const
+Stats& Warrior::getStats()
 {
     return stats_;
 }

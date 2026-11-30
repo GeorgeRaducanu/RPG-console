@@ -5,7 +5,7 @@ Character::Class Mage::getClass() const
     return Class::Mage;
 }
 
-const Stats& Mage::getStats() const
+Stats& Mage::getStats()
 {
     return stats_;
 }

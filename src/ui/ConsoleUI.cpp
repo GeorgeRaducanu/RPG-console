@@ -40,15 +40,21 @@ void ConsoleUI::showExplorationMenu() const
     output_ << "1) Advance" << '\n'
             << "2) Inventory" << '\n'
             << "3) Status" << '\n'
-    << "4) Quit" << '\n'
-    << "5) Attack" << '\n'
-    << "6) Use Item" << '\n'
+            << "4) Quit" << '\n'
+            << "5) Attack" << '\n'
+            << "6) Use Item" << '\n'
+            << "7) Flee" << '\n'
             << "Choose:" << '\n';
 }
 
 void ConsoleUI::showNoEnemy() const
 {
     output_ << "There is no enemy here." << '\n';
+}
+
+void ConsoleUI::showEnemyBlocksPath(const char* enemy) const
+{
+    output_ << "The " << enemy << " blocks your way. Defeat it first." << '\n';
 }
 
 void ConsoleUI::showAttack(
@@ -76,9 +82,66 @@ void ConsoleUI::showPlayerDefeated() const
     output_ << "You were defeated." << '\n';
 }
 
+void ConsoleUI::showFled(const char* enemy) const
+{
+    output_ << "You flee from the " << enemy << "." << '\n';
+}
+
+void ConsoleUI::showCannotFlee(const char* enemy) const
+{
+    output_ << "You cannot flee from the " << enemy << "!" << '\n';
+}
+
+void ConsoleUI::showXpGained(const int amount, const int xp, const int xpNeeded) const
+{
+    output_ << "You gained " << amount << " XP. (XP " << xp << '/'
+            << xpNeeded << ")" << '\n';
+}
+
+void ConsoleUI::showLevelUp(
+    const int level,
+    const int maxHp,
+    const int attack,
+    const int defense) const
+{
+    output_ << "Level up! You are now Lv " << level << ". (Max HP "
+            << maxHp << " | ATK " << attack << " | DEF " << defense << ")"
+            << '\n';
+}
+
+void ConsoleUI::showVictory() const
+{
+    output_ << "=== VICTORY ===" << '\n'
+            << "The Dragon is slain. You escape the Dungeon of Echoes!"
+            << '\n';
+}
+
+void ConsoleUI::showGameOver() const
+{
+    output_ << "=== GAME OVER ===" << '\n'
+            << "You were defeated. The dungeon claims another hero."
+            << '\n';
+}
+
+void ConsoleUI::showItemMenu(const std::vector<std::string>& items) const
+{
+    output_ << "Use which item?" << '\n';
+    for (std::size_t i = 0; i < items.size(); ++i)
+    {
+        output_ << i + 1 << ") " << items[i] << '\n';
+    }
+    output_ << "0) Cancel" << '\n'
+            << "Choose:" << '\n';
+}
+
 void ConsoleUI::showNoItem(const char* item) const
 {
     output_ << "You have no " << item << "." << '\n';
+}
+
+void ConsoleUI::showUnknownItem(const char* item) const
+{
+    output_ << "You don't know how to use the " << item << "." << '\n';
 }
 
 void ConsoleUI::showItemAtFullHealth() const
@@ -90,6 +153,28 @@ void ConsoleUI::showItemUsed(const char* item, const int healed, const int hp) c
 {
     output_ << "You used a " << item << " and restored " << healed
             << " HP. (HP " << hp << ")" << '\n';
+}
+
+void ConsoleUI::showSwordEquipped(const int bonus, const int attack) const
+{
+    output_ << "You equip the Sword. ATK +" << bonus << " permanently. (ATK "
+            << attack << ")" << '\n';
+}
+
+void ConsoleUI::showElixirUsed(const int bonus, const int turns) const
+{
+    output_ << "You drink the Elixir. ATK +" << bonus << " for the next "
+            << turns << " attacks." << '\n';
+}
+
+void ConsoleUI::showElixirAlreadyActive() const
+{
+    output_ << "An Elixir is already active." << '\n';
+}
+
+void ConsoleUI::showElixirExpired() const
+{
+    output_ << "The Elixir's effect fades." << '\n';
 }
 
 void ConsoleUI::showRoom(const int room) const
@@ -129,6 +214,7 @@ void ConsoleUI::showInventory(const std::vector<std::string>& items) const
 
 void ConsoleUI::showStatus(
     const char* playerClass,
+    const int level,
     const int hp,
     const int maxHp,
     const int mp,
@@ -136,13 +222,23 @@ void ConsoleUI::showStatus(
     const int attack,
     const int defense,
     const int xp,
-    const int xpNeeded) const
+    const int xpNeeded,
+    const int elixirTurns) const
 {
-    output_ << "Hero (" << playerClass << ") Lv 1 | HP " << hp << '/'
-            << maxHp << " | MP " << mp << '/' << maxMp << " | ATK "
+    output_ << "Hero (" << playerClass << ") Lv " << level << " | HP " << hp
+            << '/' << maxHp << " | MP " << mp << '/' << maxMp << " | ATK "
             << attack << " | DEF " << defense << " | XP " << xp << '/'
-            << xpNeeded << '\n'
-            << "Effects: none" << '\n';
+            << xpNeeded << '\n';
+
+    if (elixirTurns > 0)
+    {
+        output_ << "Effects: Elixir (" << elixirTurns << " attacks left)"
+                << '\n';
+    }
+    else
+    {
+        output_ << "Effects: none" << '\n';
+    }
 }
 
 void ConsoleUI::showInvalidChoice() const

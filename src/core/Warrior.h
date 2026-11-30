@@ -6,7 +6,7 @@ class Warrior : public Character
 {
 public:
     Class getClass() const override;
-    const Stats& getStats() const override;
+    Stats& getStats() override;
     const char* getClassName() const override;
 
 private:

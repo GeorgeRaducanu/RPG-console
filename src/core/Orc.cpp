@@ -15,6 +15,16 @@ int Orc::getAttack() const
     return 8;
 }
 
+int Orc::getDefense() const
+{
+    return 2;
+}
+
+int Orc::getXp() const
+{
+    return 35;
+}
+
 void Orc::takeDamage(const int damage)
 {
     hp_ -= damage;

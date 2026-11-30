@@ -1,5 +1,7 @@
 #include "App.h"
 
+#include "core/GameRules.h"
+
 #include "factory/character/ArcherFactory.h"
 #include "factory/enemy/DragonFactory.h"
 #include "factory/enemy/GoblinFactory.h"
@@ -17,9 +19,18 @@
 
 App::App(std::istream& input, std::ostream& output)
     : ui_(input, output),
-      attackReceiver_(enemy_, character_, attackStrategy_, hp_, defeated_, ui_),
+      attackReceiver_(
+          enemy_,
+          character_,
+          attackStrategy_,
+          hp_,
+          level_,
+          xp_,
+          elixirTurns_,
+          defeated_,
+          ui_),
       attackCommand_(std::make_unique<AttackCommand>(attackReceiver_)),
-      useItemReceiver_(inventory_, hp_, maxHp_, defeated_, ui_),
+      useItemReceiver_(inventory_, character_, hp_, elixirTurns_, inputEnded_, ui_),
       useItemCommand_(std::make_unique<UseItemCommand>(useItemReceiver_))
 {
 }
@@ -93,17 +104,14 @@ bool App::chooseClass()
         case 1:
             characterFactory_ = std::make_unique<WarriorFactory>();
             attackStrategy_ = std::make_unique<MeleeAttackStrategy>();
-            maxHp_ = hp_ = 120;
             break;
         case 2:
             characterFactory_ = std::make_unique<MageFactory>();
             attackStrategy_ = std::make_unique<MagicAttackStrategy>();
-            maxHp_ = hp_ = 80;
             break;
         case 3:
             characterFactory_ = std::make_unique<ArcherFactory>();
             attackStrategy_ = std::make_unique<RangedAttackStrategy>();
-            maxHp_ = hp_ = 95;
             break;
         }
 
@@ -111,7 +119,13 @@ bool App::chooseClass()
         enemy_.reset();
         inventory_.clear();
         defeated_ = false;
+        won_ = false;
+        level_ = 1;
+        xp_ = 0;
+        elixirTurns_ = 0;
+        inputEnded_ = false;
         character_ = characterFactory_->create();
+        hp_ = character_->getStats().maxHp;
         ui_.showClassSelected(character_->getClassName());
         return true;
     }
@@ -121,6 +135,17 @@ bool App::runExploration()
 {
     while (true)
     {
+        if (won_)
+        {
+            ui_.showVictory();
+            return true;
+        }
+        if (defeated_)
+        {
+            ui_.showGameOver();
+            return true;
+        }
+
         ui_.showExplorationMenu();
 
         int choice = 0;
@@ -135,11 +160,6 @@ bool App::runExploration()
         {
             ui_.showInvalidChoice();
             continue;
-        }
-
-        if (choice == 4)
-        {
-            return true;
         }
 
         if (choice == 1)
@@ -160,15 +180,35 @@ bool App::runExploration()
             continue;
         }
 
+        if (choice == 4)
+        {
+            return true;
+        }
+
         if (choice == 5)
         {
             attackCommand_->execute();
+            if (room_ == totalRooms_ && !enemy_ && !defeated_)
+            {
+                won_ = true;
+            }
             continue;
         }
 
         if (choice == 6)
         {
             useItemCommand_->execute();
+            if (inputEnded_)
+            {
+                ui_.showInputEnded();
+                return false;
+            }
+            continue;
+        }
+
+        if (choice == 7)
+        {
+            fleeEnemy();
             continue;
         }
 
@@ -178,6 +218,12 @@ bool App::runExploration()
 
 void App::advanceRoom()
 {
+    if (enemy_ && enemy_->isAlive())
+    {
+        ui_.showEnemyBlocksPath(enemy_->getName());
+        return;
+    }
+
     if (room_ >= totalRooms_)
     {
         return;
@@ -219,8 +265,11 @@ void App::advanceRoom()
         return;
     }
     case 6:
-        ui_.showEmptyRoom();
-        return;
+    {
+        GoblinFactory factory;
+        enemy_ = factory.create();
+        break;
+    }
     case 7:
     {
         ElixirFactory factory;
@@ -239,9 +288,42 @@ void App::advanceRoom()
     ui_.showEnemyAppeared(enemy_->getName(), enemy_->getHp());
 }
 
+void App::fleeEnemy()
+{
+    if (!enemy_ || !enemy_->isAlive())
+    {
+        ui_.showNoEnemy();
+        return;
+    }
+
+    if (room_ == totalRooms_)
+    {
+        ui_.showCannotFlee(enemy_->getName());
+        return;
+    }
+
+    ui_.showFled(enemy_->getName());
+    enemy_.reset();
+}
+
 void App::showInventory() const
 {
     ui_.showInventory(inventory_.getNames());
+}
+
+int App::currentAttack() const
+{
+    Stats effective = character_->getStats();
+    if (elixirTurns_ > 0)
+    {
+        effective.attack += GameRules::elixirBonus;
+    }
+    return attackStrategy_->calculateDamage(effective);
+}
+
+int App::xpNeeded() const
+{
+    return GameRules::baseXpNeeded * level_;
 }
 
 void App::showStatus() const
@@ -249,12 +331,14 @@ void App::showStatus() const
     const Stats& stats = character_->getStats();
     ui_.showStatus(
         character_->getClassName(),
+        level_,
         hp_,
         stats.maxHp,
         stats.mp,
         stats.maxMp,
-        stats.attack,
+        currentAttack(),
         stats.defense,
-        0,
-        50);
+        xp_,
+        xpNeeded(),
+        elixirTurns_);
 }

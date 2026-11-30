@@ -15,6 +15,16 @@ int Dragon::getAttack() const
     return 12;
 }
 
+int Dragon::getDefense() const
+{
+    return 3;
+}
+
+int Dragon::getXp() const
+{
+    return 60;
+}
+
 void Dragon::takeDamage(const int damage)
 {
     hp_ -= damage;

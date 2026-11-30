@@ -8,6 +8,8 @@ public:
     const char* getName() const override;
     int getHp() const override;
     int getAttack() const override;
+    int getDefense() const override;
+    int getXp() const override;
     void takeDamage(int damage) override;
     bool isAlive() const override;
 

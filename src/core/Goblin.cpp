@@ -15,6 +15,16 @@ int Goblin::getAttack() const
     return 5;
 }
 
+int Goblin::getDefense() const
+{
+    return 1;
+}
+
+int Goblin::getXp() const
+{
+    return 20;
+}
+
 void Goblin::takeDamage(const int damage)
 {
     hp_ -= damage;

@@ -5,7 +5,7 @@ Character::Class Archer::getClass() const
     return Class::Archer;
 }
 
-const Stats& Archer::getStats() const
+Stats& Archer::getStats()
 {
     return stats_;
 }

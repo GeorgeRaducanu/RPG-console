@@ -27,6 +27,9 @@ private:
     void showStatus() const;
     void showInventory() const;
     void advanceRoom();
+    void fleeEnemy();
+    int currentAttack() const;
+    int xpNeeded() const;
 
     int room_ = 0;
     std::unique_ptr<CharacterFactory> characterFactory_;
@@ -35,8 +38,12 @@ private:
     std::unique_ptr<AttackStrategy> attackStrategy_;
     Inventory inventory_;
     int hp_ = 0;
-    int maxHp_ = 0;
+    int level_ = 1;
+    int xp_ = 0;
+    int elixirTurns_ = 0;
+    bool inputEnded_ = false;
     bool defeated_ = false;
+    bool won_ = false;
     ConsoleUI ui_;
     AttackReceiver attackReceiver_;
     std::unique_ptr<Command> attackCommand_;

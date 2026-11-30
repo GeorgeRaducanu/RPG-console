@@ -9,5 +9,5 @@ UseItemCommand::UseItemCommand(UseItemReceiver& receiver)
 
 void UseItemCommand::execute()
 {
-    receiver_.usePotion();
+    receiver_.useItem();
 }

@@ -14,6 +14,6 @@ public:
 
     virtual ~Character() = default;
     virtual Class getClass() const = 0;
-    virtual const Stats& getStats() const = 0;
+    virtual Stats& getStats() = 0;
     virtual const char* getClassName() const = 0;
 };
