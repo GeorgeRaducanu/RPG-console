@@ -17,6 +17,92 @@
 #include "combat/AttackCommand.h"
 #include "combat/UseItemCommand.h"
 
+class App::State
+{
+public:
+    virtual ~State() = default;
+    virtual std::unique_ptr<State> handle(App& app) = 0;
+};
+
+class App::ClassSelectionState final : public App::State
+{
+public:
+    std::unique_ptr<App::State> handle(App& app) override
+    {
+        return app.handleClassSelection();
+    }
+};
+
+class App::MainMenuState final : public App::State
+{
+public:
+    std::unique_ptr<App::State> handle(App& app) override
+    {
+        app.ui_.showMainMenu();
+
+        int choice = 0;
+        const ConsoleUI::InputResult result = app.ui_.readChoice(choice);
+        if (result == ConsoleUI::InputResult::EndOfInput)
+        {
+            app.ui_.showInputEnded();
+            return nullptr;
+        }
+        if (result == ConsoleUI::InputResult::Invalid)
+        {
+            app.ui_.showInvalidChoice();
+            return std::make_unique<MainMenuState>();
+        }
+
+        if (choice == 1)
+        {
+            return std::make_unique<ClassSelectionState>();
+        }
+        if (choice == 2)
+        {
+            return nullptr;
+        }
+
+        app.ui_.showInvalidChoice();
+        return std::make_unique<MainMenuState>();
+    }
+};
+
+class App::ExplorationState final : public App::State
+{
+public:
+    std::unique_ptr<App::State> handle(App& app) override
+    {
+        return app.handleExplorationTurn(false);
+    }
+};
+
+class App::BattleState final : public App::State
+{
+public:
+    std::unique_ptr<App::State> handle(App& app) override
+    {
+        return app.handleExplorationTurn(true);
+    }
+};
+
+class App::EndState final : public App::State
+{
+public:
+    std::unique_ptr<App::State> handle(App& app) override
+    {
+        if (app.won_)
+        {
+            app.ui_.showVictory();
+        }
+        else if (app.defeated_)
+        {
+            app.ui_.showGameOver();
+        }
+
+        return std::make_unique<MainMenuState>();
+    }
+};
+
 App::App(std::istream& input, std::ostream& output)
     : ui_(input, output),
       attackReceiver_(
@@ -35,185 +121,170 @@ App::App(std::istream& input, std::ostream& output)
 {
 }
 
+App::~App() = default;
+
 int App::run()
 {
     ui_.showTitle();
+    state_ = std::make_unique<MainMenuState>();
 
-    while (true)
+    while (state_)
     {
-        ui_.showMainMenu();
-
-        int choice = 0;
-        const ConsoleUI::InputResult result = ui_.readChoice(choice);
-        if (result == ConsoleUI::InputResult::EndOfInput)
-        {
-            ui_.showInputEnded();
-            return 0;
-        }
-        if (result == ConsoleUI::InputResult::Invalid)
-        {
-            ui_.showInvalidChoice();
-            continue;
-        }
-
-        if (choice == 1)
-        {
-            if (!chooseClass())
-            {
-                return 0;
-            }
-            if (!runExploration())
-            {
-                return 0;
-            }
-        }
-        else if (choice == 2)
-        {
-            return 0;
-        }
-        else
-        {
-            ui_.showInvalidChoice();
-        }
+        std::unique_ptr<State> nextState = state_->handle(*this);
+        state_.swap(nextState);
     }
+
+    return 0;
 }
 
-bool App::chooseClass()
+std::unique_ptr<App::State> App::handleClassSelection()
 {
-    while (true)
+    ui_.showClassMenu();
+
+    int choice = 0;
+    const ConsoleUI::InputResult result = ui_.readChoice(choice);
+    if (result == ConsoleUI::InputResult::EndOfInput)
     {
-        ui_.showClassMenu();
-
-        int choice = 0;
-        const ConsoleUI::InputResult result = ui_.readChoice(choice);
-        if (result == ConsoleUI::InputResult::EndOfInput)
-        {
-            ui_.showInputEnded();
-            return false;
-        }
-
-        if (result == ConsoleUI::InputResult::Invalid ||
-            choice < 1 || choice > 3)
-        {
-            ui_.showInvalidChoice();
-            continue;
-        }
-
-        switch (choice)
-        {
-        case 1:
-            characterFactory_ = std::make_unique<WarriorFactory>();
-            attackStrategy_ = std::make_unique<MeleeAttackStrategy>();
-            break;
-        case 2:
-            characterFactory_ = std::make_unique<MageFactory>();
-            attackStrategy_ = std::make_unique<MagicAttackStrategy>();
-            break;
-        case 3:
-            characterFactory_ = std::make_unique<ArcherFactory>();
-            attackStrategy_ = std::make_unique<RangedAttackStrategy>();
-            break;
-        }
-
-        room_ = 0;
-        enemy_.reset();
-        inventory_.clear();
-        defeated_ = false;
-        won_ = false;
-        level_ = 1;
-        xp_ = 0;
-        elixirTurns_ = 0;
-        inputEnded_ = false;
-        character_ = characterFactory_->create();
-        hp_ = character_->getStats().maxHp;
-        ui_.showClassSelected(character_->getClassName());
-        return true;
+        ui_.showInputEnded();
+        return nullptr;
     }
-}
-
-bool App::runExploration()
-{
-    while (true)
+    if (result == ConsoleUI::InputResult::Invalid ||
+        choice < 1 || choice > 3)
     {
-        if (won_)
-        {
-            ui_.showVictory();
-            return true;
-        }
-        if (defeated_)
-        {
-            ui_.showGameOver();
-            return true;
-        }
-
-        ui_.showExplorationMenu();
-
-        int choice = 0;
-        const ConsoleUI::InputResult result = ui_.readChoice(choice);
-        if (result == ConsoleUI::InputResult::EndOfInput)
-        {
-            ui_.showInputEnded();
-            return false;
-        }
-
-        if (result == ConsoleUI::InputResult::Invalid)
-        {
-            ui_.showInvalidChoice();
-            continue;
-        }
-
-        if (choice == 1)
-        {
-            advanceRoom();
-            continue;
-        }
-
-        if (choice == 2)
-        {
-            showInventory();
-            continue;
-        }
-
-        if (choice == 3)
-        {
-            showStatus();
-            continue;
-        }
-
-        if (choice == 4)
-        {
-            return true;
-        }
-
-        if (choice == 5)
-        {
-            attackCommand_->execute();
-            if (room_ == totalRooms_ && !enemy_ && !defeated_)
-            {
-                won_ = true;
-            }
-            continue;
-        }
-
-        if (choice == 6)
-        {
-            useItemCommand_->execute();
-            if (inputEnded_)
-            {
-                ui_.showInputEnded();
-                return false;
-            }
-            continue;
-        }
-
-        if (choice == 7)
-        {
-            fleeEnemy();
-            continue;
-        }
-
         ui_.showInvalidChoice();
+        return std::make_unique<ClassSelectionState>();
     }
+
+    switch (choice)
+    {
+    case 1:
+        characterFactory_ = std::make_unique<WarriorFactory>();
+        attackStrategy_ = std::make_unique<MeleeAttackStrategy>();
+        break;
+    case 2:
+        characterFactory_ = std::make_unique<MageFactory>();
+        attackStrategy_ = std::make_unique<MagicAttackStrategy>();
+        break;
+    case 3:
+        characterFactory_ = std::make_unique<ArcherFactory>();
+        attackStrategy_ = std::make_unique<RangedAttackStrategy>();
+        break;
+    }
+
+    room_ = 0;
+    enemy_.reset();
+    inventory_.clear();
+    defeated_ = false;
+    won_ = false;
+    level_ = 1;
+    xp_ = 0;
+    elixirTurns_ = 0;
+    inputEnded_ = false;
+    character_ = characterFactory_->create();
+    hp_ = character_->getStats().maxHp;
+    ui_.showClassSelected(character_->getClassName());
+    return std::make_unique<ExplorationState>();
+}
+
+std::unique_ptr<App::State> App::handleExplorationTurn(const bool inBattle)
+{
+    const auto currentState = [inBattle]() -> std::unique_ptr<State>
+    {
+        if (inBattle)
+        {
+            return std::make_unique<BattleState>();
+        }
+        return std::make_unique<ExplorationState>();
+    };
+
+    if (won_ || defeated_)
+    {
+        return std::make_unique<EndState>();
+    }
+
+    ui_.showExplorationMenu();
+
+    int choice = 0;
+    const ConsoleUI::InputResult result = ui_.readChoice(choice);
+    if (result == ConsoleUI::InputResult::EndOfInput)
+    {
+        ui_.showInputEnded();
+        return nullptr;
+    }
+    if (result == ConsoleUI::InputResult::Invalid)
+    {
+        ui_.showInvalidChoice();
+        return currentState();
+    }
+
+    if (choice == 1)
+    {
+        advanceRoom();
+        if (enemy_ && enemy_->isAlive())
+        {
+            return std::make_unique<BattleState>();
+        }
+        return std::make_unique<ExplorationState>();
+    }
+
+    if (choice == 2)
+    {
+        showInventory();
+        return currentState();
+    }
+
+    if (choice == 3)
+    {
+        showStatus();
+        return currentState();
+    }
+
+    if (choice == 4)
+    {
+        return std::make_unique<MainMenuState>();
+    }
+
+    if (choice == 5)
+    {
+        attackCommand_->execute();
+        if (room_ == totalRooms_ && !enemy_ && !defeated_)
+        {
+            won_ = true;
+        }
+        if (won_ || defeated_)
+        {
+            return std::make_unique<EndState>();
+        }
+        if (enemy_ && enemy_->isAlive())
+        {
+            return std::make_unique<BattleState>();
+        }
+        return std::make_unique<ExplorationState>();
+    }
+
+    if (choice == 6)
+    {
+        useItemCommand_->execute();
+        if (inputEnded_)
+        {
+            ui_.showInputEnded();
+            return nullptr;
+        }
+        return currentState();
+    }
+
+    if (choice == 7)
+    {
+        fleeEnemy();
+        if (enemy_ && enemy_->isAlive())
+        {
+            return std::make_unique<BattleState>();
+        }
+        return std::make_unique<ExplorationState>();
+    }
+
+    ui_.showInvalidChoice();
+    return currentState();
 }
 
 void App::advanceRoom()

@@ -12,7 +12,8 @@
 - **Command** [x] — `App` este Invoker-ul, păstrează `AttackCommand`, iar
   `AttackReceiver` execută `Attack`; `UseItemCommand` execută folosirea
   itemelor (Potion, Sword, Elixir) printr-un receiver separat.
-- **State** — separă meniul, explorarea, lupta și finalul jocului.
+- **State** [x] — `App` tranzitează între stările polimorfice Main Menu,
+  Class Selection, Exploration, Battle și End.
 - **Observer** — transmite evenimente precum damage, moarte și level-up.
 - **Decorator** — adaugă efecte precum Poison și Buff.
 
@@ -24,6 +25,6 @@
 - [x] **Factory**
 - [x] **Strategy**
 - [x] **Command**
-- [ ] **State**
+- [x] **State**
 - [ ] **Observer**
 - [ ] **Decorator**

@@ -8,7 +8,7 @@ Diagrama arată arhitectura planificată
 flowchart LR
     io["Input / Output<br/>ConsoleUI · Dependency Injection"]
     app["App<br/>context și Invoker"]
-    state["State<br/>Menu · Exploration · Battle · End"]
+    state["State<br/>Menu · Class Selection · Exploration · Battle · End"]
     factory["Factory Method<br/>characters · enemies · items"]
     command["Command<br/>attack · use item"]
     receiver["Receiver<br/>combat · item"]

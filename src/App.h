@@ -17,13 +17,21 @@ class App
 {
 public:
     App(std::istream& input, std::ostream& output);
+    ~App();
     int run();
 
 private:
+    class State;
+    class MainMenuState;
+    class ClassSelectionState;
+    class ExplorationState;
+    class BattleState;
+    class EndState;
+
     static constexpr int totalRooms_ = 8;
 
-    bool chooseClass();
-    bool runExploration();
+    std::unique_ptr<State> handleClassSelection();
+    std::unique_ptr<State> handleExplorationTurn(bool inBattle);
     void showStatus() const;
     void showInventory() const;
     void advanceRoom();
@@ -31,6 +39,7 @@ private:
     int currentAttack() const;
     int xpNeeded() const;
 
+    std::unique_ptr<State> state_;
     int room_ = 0;
     std::unique_ptr<CharacterFactory> characterFactory_;
     std::unique_ptr<Character> character_;
