@@ -3,10 +3,10 @@
 #include <algorithm>
 
 #include "combat/AttackStrategy.h"
+#include "combat/CombatEvent.h"
 #include "core/Character.h"
 #include "core/Enemy.h"
 #include "core/GameRules.h"
-#include "ui/ConsoleUI.h"
 
 AttackReceiver::AttackReceiver(
     std::unique_ptr<Enemy>& enemy,
@@ -16,8 +16,7 @@ AttackReceiver::AttackReceiver(
     int& level,
     int& xp,
     int& elixirTurns,
-    bool& defeated,
-    ConsoleUI& ui)
+    bool& defeated)
     : enemy_(enemy),
       character_(character),
       strategy_(strategy),
@@ -25,8 +24,7 @@ AttackReceiver::AttackReceiver(
       level_(level),
       xp_(xp),
       elixirTurns_(elixirTurns),
-      defeated_(defeated),
-      ui_(ui)
+      defeated_(defeated)
 {
 }
 
@@ -39,7 +37,7 @@ void AttackReceiver::attack()
 
     if (!enemy_ || !enemy_->isAlive())
     {
-        ui_.showNoEnemy();
+        notifyObservers(NoEnemyEvent{});
         return;
     }
 
@@ -51,20 +49,21 @@ void AttackReceiver::attack()
 
     const int damage = std::max(1, strategy_->calculateDamage(effective) - enemy_->getDefense());
     enemy_->takeDamage(damage);
-    ui_.showAttack(enemy_->getName(), damage, enemy_->getHp());
+    notifyObservers(PlayerAttackEvent{
+        enemy_->getName(), damage, enemy_->getHp()});
 
     if (elixirTurns_ > 0)
     {
         --elixirTurns_;
         if (elixirTurns_ == 0)
         {
-            ui_.showElixirExpired();
+            notifyObservers(ElixirExpiredEvent{});
         }
     }
 
     if (!enemy_->isAlive())
     {
-        ui_.showEnemyDefeated(enemy_->getName());
+        notifyObservers(EnemyDefeatedEvent{enemy_->getName()});
         const int xp = enemy_->getXp();
         enemy_.reset();
         gainXp(xp);
@@ -77,17 +76,20 @@ void AttackReceiver::attack()
     {
         hp_ = 0;
     }
-    ui_.showEnemyAttack(enemy_->getName(), enemyDamage, hp_);
+    notifyObservers(EnemyAttackEvent{
+        enemy_->getName(), enemyDamage, hp_});
     if (hp_ == 0)
     {
         defeated_ = true;
+        notifyObservers(PlayerDefeatedEvent{});
     }
 }
 
 void AttackReceiver::gainXp(const int amount)
 {
     xp_ += amount;
-    ui_.showXpGained(amount, xp_, GameRules::baseXpNeeded * level_);
+    notifyObservers(XpGainedEvent{
+        amount, xp_, GameRules::baseXpNeeded * level_});
 
     while (xp_ >= GameRules::baseXpNeeded * level_)
     {
@@ -99,6 +101,7 @@ void AttackReceiver::gainXp(const int amount)
         hp_ = std::min(stats.maxHp, hp_ + 10);
         stats.attack += 2;
         stats.defense += 1;
-        ui_.showLevelUp(level_, stats.maxHp, stats.attack, stats.defense);
+        notifyObservers(LevelUpEvent{
+            level_, stats.maxHp, stats.attack, stats.defense});
     }
 }

@@ -2,12 +2,13 @@
 
 #include <memory>
 
+#include "combat/CombatSubject.h"
+
 class AttackStrategy;
 class Character;
-class ConsoleUI;
 class Enemy;
 
-class AttackReceiver
+class AttackReceiver : public CombatSubject
 {
 public:
     AttackReceiver(
@@ -18,8 +19,7 @@ public:
         int& level,
         int& xp,
         int& elixirTurns,
-        bool& defeated,
-        ConsoleUI& ui);
+        bool& defeated);
 
     void attack();
 
@@ -34,5 +34,4 @@ private:
     int& xp_;
     int& elixirTurns_;
     bool& defeated_;
-    ConsoleUI& ui_;
 };

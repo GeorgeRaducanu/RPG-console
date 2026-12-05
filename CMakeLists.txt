@@ -35,6 +35,7 @@ add_executable(rpg-console
     src/factory/item/ElixirFactory.cpp
     src/factory/item/PotionFactory.cpp
     src/factory/item/SwordFactory.cpp
+    src/ui/ConsoleCombatObserver.cpp
     src/ui/ConsoleUI.cpp
 )
 

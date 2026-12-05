@@ -27,4 +27,9 @@ flowchart LR
     receiver --> domain
     receiver --> decorator
     receiver --> observer
+    observer --> io
 ```
+
+`AttackReceiver` publică evenimente de luptă către `ConsoleCombatObserver`, care
+folosește `ConsoleUI` pentru prezentare. Decorator rămâne planificat și nu
+introduce încă efecte noi în gameplay.

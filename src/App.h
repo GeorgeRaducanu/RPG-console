@@ -11,6 +11,7 @@
 #include "combat/AttackStrategy.h"
 #include "combat/UseItemReceiver.h"
 #include "factory/character/CharacterFactory.h"
+#include "ui/ConsoleCombatObserver.h"
 #include "ui/ConsoleUI.h"
 
 class App
@@ -54,6 +55,7 @@ private:
     bool defeated_ = false;
     bool won_ = false;
     ConsoleUI ui_;
+    ConsoleCombatObserver combatObserver_;
     AttackReceiver attackReceiver_;
     std::unique_ptr<Command> attackCommand_;
     UseItemReceiver useItemReceiver_;

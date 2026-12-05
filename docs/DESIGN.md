@@ -14,7 +14,9 @@
   itemelor (Potion, Sword, Elixir) printr-un receiver separat.
 - **State** [x] — `App` tranzitează între stările polimorfice Main Menu,
   Class Selection, Exploration, Battle și End.
-- **Observer** — transmite evenimente precum damage, moarte și level-up.
+- **Observer** [x] — `AttackReceiver` publică evenimente de damage, înfrângere,
+  XP și level-up; `ConsoleCombatObserver` traduce notificările de prezentare
+  prin `ConsoleUI`, fără a schimba regulile.
 - **Decorator** — adaugă efecte precum Poison și Buff.
 
 ---
@@ -26,5 +28,5 @@
 - [x] **Strategy**
 - [x] **Command**
 - [x] **State**
-- [ ] **Observer**
+- [x] **Observer**
 - [ ] **Decorator**

@@ -105,6 +105,7 @@ public:
 
 App::App(std::istream& input, std::ostream& output)
     : ui_(input, output),
+      combatObserver_(ui_),
       attackReceiver_(
           enemy_,
           character_,
@@ -113,15 +114,18 @@ App::App(std::istream& input, std::ostream& output)
           level_,
           xp_,
           elixirTurns_,
-          defeated_,
-          ui_),
+          defeated_),
       attackCommand_(std::make_unique<AttackCommand>(attackReceiver_)),
       useItemReceiver_(inventory_, character_, hp_, elixirTurns_, inputEnded_, ui_),
       useItemCommand_(std::make_unique<UseItemCommand>(useItemReceiver_))
 {
+    attackReceiver_.attachObserver(combatObserver_);
 }
 
-App::~App() = default;
+App::~App()
+{
+    attackReceiver_.detachObserver(combatObserver_);
+}
 
 int App::run()
 {
