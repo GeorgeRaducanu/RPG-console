@@ -2,6 +2,7 @@
 
 #include <algorithm>
 
+#include "combat/AttackBonusDecorator.h"
 #include "combat/AttackStrategy.h"
 #include "combat/CombatEvent.h"
 #include "core/Character.h"
@@ -41,13 +42,19 @@ void AttackReceiver::attack()
         return;
     }
 
-    Stats effective = character_->getStats();
+    int attackPower = 0;
     if (elixirTurns_ > 0)
     {
-        effective.attack += GameRules::elixirBonus;
+        const AttackBonusDecorator elixirDecorator(
+            *strategy_, GameRules::elixirBonus);
+        attackPower = elixirDecorator.calculateDamage(character_->getStats());
+    }
+    else
+    {
+        attackPower = strategy_->calculateDamage(character_->getStats());
     }
 
-    const int damage = std::max(1, strategy_->calculateDamage(effective) - enemy_->getDefense());
+    const int damage = std::max(1, attackPower - enemy_->getDefense());
     enemy_->takeDamage(damage);
     notifyObservers(PlayerAttackEvent{
         enemy_->getName(), damage, enemy_->getHp()});

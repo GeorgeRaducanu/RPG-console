@@ -11,6 +11,7 @@
 #include "factory/item/ElixirFactory.h"
 #include "factory/item/PotionFactory.h"
 #include "factory/item/SwordFactory.h"
+#include "combat/AttackBonusDecorator.h"
 #include "combat/MagicAttackStrategy.h"
 #include "combat/MeleeAttackStrategy.h"
 #include "combat/RangedAttackStrategy.h"
@@ -388,12 +389,13 @@ void App::showInventory() const
 
 int App::currentAttack() const
 {
-    Stats effective = character_->getStats();
     if (elixirTurns_ > 0)
     {
-        effective.attack += GameRules::elixirBonus;
+        const AttackBonusDecorator elixirDecorator(
+            *attackStrategy_, GameRules::elixirBonus);
+        return elixirDecorator.calculateDamage(character_->getStats());
     }
-    return attackStrategy_->calculateDamage(effective);
+    return attackStrategy_->calculateDamage(character_->getStats());
 }
 
 int App::xpNeeded() const

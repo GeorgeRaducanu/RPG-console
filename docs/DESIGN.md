@@ -17,7 +17,11 @@
 - **Observer** [x] — `AttackReceiver` publică evenimente de damage, înfrângere,
   XP și level-up; `ConsoleCombatObserver` traduce notificările de prezentare
   prin `ConsoleUI`, fără a schimba regulile.
-- **Decorator** — adaugă efecte precum Poison și Buff.
+- **Decorator** [x] — `AttackBonusDecorator` implementează `AttackStrategy`,
+  învelește strategia clasei selectate și aplică bonusul de ATK al Elixirului
+  pe o copie a statisticilor înainte de delegare. Durata efectului rămâne în
+  `AttackReceiver`; nu se introduc reguli noi de gameplay. Poison rămâne
+  neimplementat.
 
 ---
 
@@ -29,4 +33,4 @@
 - [x] **Command**
 - [x] **State**
 - [x] **Observer**
-- [ ] **Decorator**
+- [x] **Decorator**

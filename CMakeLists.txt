@@ -9,6 +9,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_executable(rpg-console
     src/main.cpp
     src/App.cpp
+    src/combat/AttackBonusDecorator.cpp
     src/combat/AttackCommand.cpp
     src/combat/AttackReceiver.cpp
     src/combat/UseItemCommand.cpp
