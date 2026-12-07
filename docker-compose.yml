@@ -1,0 +1,9 @@
+services:
+  metrics:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+    command: ["sh", "scripts/run_metrics.sh"]
