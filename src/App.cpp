@@ -16,6 +16,10 @@
 #include "combat/MeleeAttackStrategy.h"
 #include "combat/RangedAttackStrategy.h"
 #include "combat/AttackCommand.h"
+#include "combat/FireballSkill.h"
+#include "combat/PoisonArrowSkill.h"
+#include "combat/PowerStrikeSkill.h"
+#include "combat/SkillCommand.h"
 #include "combat/UseItemCommand.h"
 
 class App::State
@@ -111,12 +115,14 @@ App::App(std::istream& input, std::ostream& output)
           enemy_,
           character_,
           attackStrategy_,
+          skillStrategy_,
           hp_,
           level_,
           xp_,
           elixirTurns_,
           defeated_),
       attackCommand_(std::make_unique<AttackCommand>(attackReceiver_)),
+      skillCommand_(std::make_unique<SkillCommand>(attackReceiver_)),
       useItemReceiver_(inventory_, character_, hp_, elixirTurns_, inputEnded_, ui_),
       useItemCommand_(std::make_unique<UseItemCommand>(useItemReceiver_))
 {
@@ -165,14 +171,17 @@ std::unique_ptr<App::State> App::handleClassSelection()
     case 1:
         characterFactory_ = std::make_unique<WarriorFactory>();
         attackStrategy_ = std::make_unique<MeleeAttackStrategy>();
+        skillStrategy_ = std::make_unique<PowerStrikeSkill>();
         break;
     case 2:
         characterFactory_ = std::make_unique<MageFactory>();
         attackStrategy_ = std::make_unique<MagicAttackStrategy>();
+        skillStrategy_ = std::make_unique<FireballSkill>();
         break;
     case 3:
         characterFactory_ = std::make_unique<ArcherFactory>();
         attackStrategy_ = std::make_unique<RangedAttackStrategy>();
+        skillStrategy_ = std::make_unique<PoisonArrowSkill>();
         break;
     }
 
@@ -252,19 +261,7 @@ std::unique_ptr<App::State> App::handleExplorationTurn(const bool inBattle)
     if (choice == 5)
     {
         attackCommand_->execute();
-        if (room_ == totalRooms_ && !enemy_ && !defeated_)
-        {
-            won_ = true;
-        }
-        if (won_ || defeated_)
-        {
-            return std::make_unique<EndState>();
-        }
-        if (enemy_ && enemy_->isAlive())
-        {
-            return std::make_unique<BattleState>();
-        }
-        return std::make_unique<ExplorationState>();
+        return stateAfterCombatAction();
     }
 
     if (choice == 6)
@@ -288,8 +285,31 @@ std::unique_ptr<App::State> App::handleExplorationTurn(const bool inBattle)
         return std::make_unique<ExplorationState>();
     }
 
+    if (choice == 8)
+    {
+        skillCommand_->execute();
+        return stateAfterCombatAction();
+    }
+
     ui_.showInvalidChoice();
     return currentState();
+}
+
+std::unique_ptr<App::State> App::stateAfterCombatAction()
+{
+    if (room_ == totalRooms_ && !enemy_ && !defeated_)
+    {
+        won_ = true;
+    }
+    if (won_ || defeated_)
+    {
+        return std::make_unique<EndState>();
+    }
+    if (enemy_ && enemy_->isAlive())
+    {
+        return std::make_unique<BattleState>();
+    }
+    return std::make_unique<ExplorationState>();
 }
 
 void App::advanceRoom()

@@ -12,6 +12,10 @@ add_executable(rpg-console
     src/combat/AttackBonusDecorator.cpp
     src/combat/AttackCommand.cpp
     src/combat/AttackReceiver.cpp
+    src/combat/FireballSkill.cpp
+    src/combat/PoisonArrowSkill.cpp
+    src/combat/PowerStrikeSkill.cpp
+    src/combat/SkillCommand.cpp
     src/combat/UseItemCommand.cpp
     src/combat/UseItemReceiver.cpp
     src/combat/MagicAttackStrategy.cpp

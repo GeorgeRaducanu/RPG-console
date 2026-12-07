@@ -41,12 +41,27 @@ struct LevelUpEvent
 {
     int level;
     int maxHp;
+    int maxMp;
     int attack;
     int defense;
 };
 
 struct ElixirExpiredEvent
 {
+};
+
+struct SkillUsedEvent
+{
+    std::string skill;
+    int cost;
+    int mp;
+};
+
+struct NotEnoughMpEvent
+{
+    std::string skill;
+    int cost;
+    int mp;
 };
 
 using CombatEvent = std::variant<
@@ -57,4 +72,6 @@ using CombatEvent = std::variant<
     EnemyDefeatedEvent,
     XpGainedEvent,
     LevelUpEvent,
-    ElixirExpiredEvent>;
+    ElixirExpiredEvent,
+    SkillUsedEvent,
+    NotEnoughMpEvent>;

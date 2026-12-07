@@ -45,11 +45,23 @@ void ConsoleCombatObserver::onCombatEvent(const CombatEvent& event)
             else if constexpr (std::is_same_v<Event, LevelUpEvent>)
             {
                 ui_.showLevelUp(
-                    value.level, value.maxHp, value.attack, value.defense);
+                    value.level,
+                    value.maxHp,
+                    value.maxMp,
+                    value.attack,
+                    value.defense);
             }
             else if constexpr (std::is_same_v<Event, ElixirExpiredEvent>)
             {
                 ui_.showElixirExpired();
+            }
+            else if constexpr (std::is_same_v<Event, SkillUsedEvent>)
+            {
+                ui_.showSkillUsed(value.skill.c_str(), value.cost, value.mp);
+            }
+            else if constexpr (std::is_same_v<Event, NotEnoughMpEvent>)
+            {
+                ui_.showNotEnoughMp(value.skill.c_str(), value.cost, value.mp);
             }
             else
             {

@@ -30,7 +30,9 @@ public:
     void showFled(const char* enemy) const;
     void showCannotFlee(const char* enemy) const;
     void showXpGained(int amount, int xp, int xpNeeded) const;
-    void showLevelUp(int level, int maxHp, int attack, int defense) const;
+    void showLevelUp(int level, int maxHp, int maxMp, int attack, int defense) const;
+    void showSkillUsed(const char* skill, int cost, int mp) const;
+    void showNotEnoughMp(const char* skill, int cost, int mp) const;
     void showVictory() const;
     void showGameOver() const;
     void showItemMenu(const std::vector<std::string>& items) const;

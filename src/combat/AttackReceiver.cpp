@@ -5,6 +5,7 @@
 #include "combat/AttackBonusDecorator.h"
 #include "combat/AttackStrategy.h"
 #include "combat/CombatEvent.h"
+#include "combat/SkillStrategy.h"
 #include "core/Character.h"
 #include "core/Enemy.h"
 #include "core/GameRules.h"
@@ -13,6 +14,7 @@ AttackReceiver::AttackReceiver(
     std::unique_ptr<Enemy>& enemy,
     std::unique_ptr<Character>& character,
     std::unique_ptr<AttackStrategy>& strategy,
+    std::unique_ptr<SkillStrategy>& skill,
     int& hp,
     int& level,
     int& xp,
@@ -21,6 +23,7 @@ AttackReceiver::AttackReceiver(
     : enemy_(enemy),
       character_(character),
       strategy_(strategy),
+      skill_(skill),
       hp_(hp),
       level_(level),
       xp_(xp),
@@ -42,23 +45,62 @@ void AttackReceiver::attack()
         return;
     }
 
-    int attackPower = 0;
+    dealDamage(std::max(1, currentAttackPower() - enemy_->getDefense()));
+    consumeElixirTurn();
+    finishTurn();
+}
+
+void AttackReceiver::useSkill()
+{
+    if (defeated_)
+    {
+        return;
+    }
+
+    if (!enemy_ || !enemy_->isAlive())
+    {
+        notifyObservers(NoEnemyEvent{});
+        return;
+    }
+
+    Stats& stats = character_->getStats();
+    const SkillStrategy& skill = *skill_;
+    const int cost = skill.getCost();
+    if (stats.mp < cost)
+    {
+        notifyObservers(NotEnoughMpEvent{skill.getName(), cost, stats.mp});
+        return;
+    }
+
+    stats.mp -= cost;
+    notifyObservers(SkillUsedEvent{skill.getName(), cost, stats.mp});
+
+    dealDamage(skill.calculateDamage(
+        currentAttackPower(), enemy_->getDefense()));
+    consumeElixirTurn();
+    finishTurn();
+}
+
+int AttackReceiver::currentAttackPower() const
+{
     if (elixirTurns_ > 0)
     {
         const AttackBonusDecorator elixirDecorator(
             *strategy_, GameRules::elixirBonus);
-        attackPower = elixirDecorator.calculateDamage(character_->getStats());
+        return elixirDecorator.calculateDamage(character_->getStats());
     }
-    else
-    {
-        attackPower = strategy_->calculateDamage(character_->getStats());
-    }
+    return strategy_->calculateDamage(character_->getStats());
+}
 
-    const int damage = std::max(1, attackPower - enemy_->getDefense());
+void AttackReceiver::dealDamage(const int damage)
+{
     enemy_->takeDamage(damage);
     notifyObservers(PlayerAttackEvent{
         enemy_->getName(), damage, enemy_->getHp()});
+}
 
+void AttackReceiver::consumeElixirTurn()
+{
     if (elixirTurns_ > 0)
     {
         --elixirTurns_;
@@ -67,7 +109,10 @@ void AttackReceiver::attack()
             notifyObservers(ElixirExpiredEvent{});
         }
     }
+}
 
+void AttackReceiver::finishTurn()
+{
     if (!enemy_->isAlive())
     {
         notifyObservers(EnemyDefeatedEvent{enemy_->getName()});
@@ -108,7 +153,9 @@ void AttackReceiver::gainXp(const int amount)
         hp_ = std::min(stats.maxHp, hp_ + 10);
         stats.attack += 2;
         stats.defense += 1;
+        stats.maxMp += GameRules::levelUpMpBonus;
+        stats.mp = stats.maxMp;
         notifyObservers(LevelUpEvent{
-            level_, stats.maxHp, stats.attack, stats.defense});
+            level_, stats.maxHp, stats.maxMp, stats.attack, stats.defense});
     }
 }
