@@ -63,6 +63,15 @@ void ConsoleCombatObserver::onCombatEvent(const CombatEvent& event)
             {
                 ui_.showNotEnoughMp(value.skill.c_str(), value.cost, value.mp);
             }
+            else if constexpr (std::is_same_v<Event, PoisonAppliedEvent>)
+            {
+                ui_.showPoisonApplied(value.enemy.c_str(), value.turns);
+            }
+            else if constexpr (std::is_same_v<Event, PoisonTickEvent>)
+            {
+                ui_.showPoisonTick(
+                    value.enemy.c_str(), value.damage, value.remainingHp);
+            }
             else
             {
                 static_assert(

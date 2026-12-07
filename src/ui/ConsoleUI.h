@@ -33,6 +33,8 @@ public:
     void showLevelUp(int level, int maxHp, int maxMp, int attack, int defense) const;
     void showSkillUsed(const char* skill, int cost, int mp) const;
     void showNotEnoughMp(const char* skill, int cost, int mp) const;
+    void showPoisonApplied(const char* enemy, int turns) const;
+    void showPoisonTick(const char* enemy, int damage, int remainingHp) const;
     void showVictory() const;
     void showGameOver() const;
     void showItemMenu(const std::vector<std::string>& items) const;

@@ -124,6 +124,21 @@ void ConsoleUI::showNotEnoughMp(const char* skill, const int cost, const int mp)
             << ", you have " << mp << ")" << '\n';
 }
 
+void ConsoleUI::showPoisonApplied(const char* enemy, const int turns) const
+{
+    output_ << "The " << enemy << " is poisoned for " << turns << " turns."
+            << '\n';
+}
+
+void ConsoleUI::showPoisonTick(
+    const char* enemy,
+    const int damage,
+    const int remainingHp) const
+{
+    output_ << "Poison deals " << damage << " damage to the " << enemy
+            << ". (HP " << remainingHp << ")" << '\n';
+}
+
 void ConsoleUI::showVictory() const
 {
     output_ << "=== VICTORY ===" << '\n'

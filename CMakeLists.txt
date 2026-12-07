@@ -14,6 +14,7 @@ add_executable(rpg-console
     src/combat/AttackReceiver.cpp
     src/combat/FireballSkill.cpp
     src/combat/PoisonArrowSkill.cpp
+    src/combat/PoisonDecorator.cpp
     src/combat/PowerStrikeSkill.cpp
     src/combat/SkillCommand.cpp
     src/combat/UseItemCommand.cpp

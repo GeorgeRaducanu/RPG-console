@@ -64,6 +64,19 @@ struct NotEnoughMpEvent
     int mp;
 };
 
+struct PoisonAppliedEvent
+{
+    std::string enemy;
+    int turns;
+};
+
+struct PoisonTickEvent
+{
+    std::string enemy;
+    int damage;
+    int remainingHp;
+};
+
 using CombatEvent = std::variant<
     NoEnemyEvent,
     PlayerAttackEvent,
@@ -74,4 +87,6 @@ using CombatEvent = std::variant<
     LevelUpEvent,
     ElixirExpiredEvent,
     SkillUsedEvent,
-    NotEnoughMpEvent>;
+    NotEnoughMpEvent,
+    PoisonAppliedEvent,
+    PoisonTickEvent>;

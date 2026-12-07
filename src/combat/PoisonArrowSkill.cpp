@@ -16,5 +16,11 @@ int PoisonArrowSkill::calculateDamage(
     const int attackPower,
     const int enemyDefense) const
 {
+    // Normal hit; the poison is applied separately by the receiver.
     return std::max(1, attackPower - enemyDefense);
+}
+
+bool PoisonArrowSkill::appliesPoison() const
+{
+    return true;
 }

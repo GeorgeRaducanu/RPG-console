@@ -11,4 +11,11 @@ public:
     virtual int getXp() const = 0;
     virtual void takeDamage(int damage) = 0;
     virtual bool isAlive() const = 0;
+
+    // End-of-turn effects (e.g. poison added by a decorator).
+    // Returns the damage the enemy took from them.
+    virtual int applyTurnEffects()
+    {
+        return 0;
+    }
 };

@@ -1,10 +1,12 @@
 #include "combat/AttackReceiver.h"
 
 #include <algorithm>
+#include <utility>
 
 #include "combat/AttackBonusDecorator.h"
 #include "combat/AttackStrategy.h"
 #include "combat/CombatEvent.h"
+#include "combat/PoisonDecorator.h"
 #include "combat/SkillStrategy.h"
 #include "core/Character.h"
 #include "core/Enemy.h"
@@ -77,6 +79,11 @@ void AttackReceiver::useSkill()
 
     dealDamage(skill.calculateDamage(
         currentAttackPower(), enemy_->getDefense()));
+    if (skill.appliesPoison() && enemy_->isAlive())
+    {
+        applyPoison();
+    }
+
     consumeElixirTurn();
     finishTurn();
 }
@@ -99,6 +106,25 @@ void AttackReceiver::dealDamage(const int damage)
         enemy_->getName(), damage, enemy_->getHp()});
 }
 
+void AttackReceiver::applyPoison()
+{
+    // Re-poisoning refreshes the duration instead of stacking a second layer.
+    if (auto* poisoned = dynamic_cast<PoisonDecorator*>(enemy_.get()))
+    {
+        poisoned->resetDuration(GameRules::poisonDuration);
+    }
+    else
+    {
+        enemy_ = std::make_unique<PoisonDecorator>(
+            std::move(enemy_),
+            GameRules::poisonDamage,
+            GameRules::poisonDuration);
+    }
+
+    notifyObservers(PoisonAppliedEvent{
+        enemy_->getName(), GameRules::poisonDuration});
+}
+
 void AttackReceiver::consumeElixirTurn()
 {
     if (elixirTurns_ > 0)
@@ -113,6 +139,16 @@ void AttackReceiver::consumeElixirTurn()
 
 void AttackReceiver::finishTurn()
 {
+    if (enemy_->isAlive())
+    {
+        const int effectDamage = enemy_->applyTurnEffects();
+        if (effectDamage > 0)
+        {
+            notifyObservers(PoisonTickEvent{
+                enemy_->getName(), effectDamage, enemy_->getHp()});
+        }
+    }
+
     if (!enemy_->isAlive())
     {
         notifyObservers(EnemyDefeatedEvent{enemy_->getName()});

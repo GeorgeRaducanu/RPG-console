@@ -29,6 +29,7 @@ public:
 private:
     int currentAttackPower() const;
     void dealDamage(int damage);
+    void applyPoison();
     void consumeElixirTurn();
     void finishTurn();
     void gainXp(int amount);
