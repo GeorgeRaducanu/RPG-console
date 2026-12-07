@@ -39,6 +39,7 @@ void ConsoleUI::showExplorationMenu() const
               << "5) Attack" << '\n'
               << "6) Use Item" << '\n'
               << "7) Flee" << '\n'
+              << "8) Skill" << '\n'
               << "Choose:" << '\n';
 }
 
@@ -96,12 +97,41 @@ void ConsoleUI::showXpGained(const int amount, const int xp, const int xpNeeded)
 void ConsoleUI::showLevelUp(
     const int level,
     const int maxHp,
+    const int maxMp,
     const int attack,
     const int defense) const
 {
     std::cout << "Level up! You are now Lv " << level << ". (Max HP "
-              << maxHp << " | ATK " << attack << " | DEF " << defense << ")"
+              << maxHp << " | Max MP " << maxMp << " | ATK " << attack
+              << " | DEF " << defense << ")" << '\n'
+              << "Your MP is fully restored." << '\n';
+}
+
+void ConsoleUI::showSkillUsed(const char* skill, const int cost, const int mp) const
+{
+    std::cout << "You use " << skill << "! (-" << cost << " MP, MP " << mp
+              << ")" << '\n';
+}
+
+void ConsoleUI::showNotEnoughMp(const char* skill, const int cost, const int mp) const
+{
+    std::cout << "Not enough MP for " << skill << ". (needs " << cost
+              << ", you have " << mp << ")" << '\n';
+}
+
+void ConsoleUI::showPoisonApplied(const char* enemy, const int turns) const
+{
+    std::cout << "The " << enemy << " is poisoned for " << turns << " turns."
               << '\n';
+}
+
+void ConsoleUI::showPoisonTick(
+    const char* enemy,
+    const int damage,
+    const int remainingHp) const
+{
+    std::cout << "Poison deals " << damage << " damage to the " << enemy
+              << ". (HP " << remainingHp << ")" << '\n';
 }
 
 void ConsoleUI::showVictory() const

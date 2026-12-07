@@ -17,6 +17,9 @@ private:
     static constexpr int elixirAttackBonus_ = 5;
     static constexpr int elixirDuration_ = 3;
     static constexpr int baseXpNeeded_ = 50;
+    static constexpr int poisonDamage_ = 5;
+    static constexpr int poisonDuration_ = 3;
+    static constexpr int levelUpMpBonus_ = 5;
 
     enum class PlayerClass
     {
@@ -37,6 +40,12 @@ private:
     void showStatus() const;
     void showInventory() const;
     void attackEnemy();
+    void useSkill();
+    void dealDamage(int damage);
+    void consumeElixirTurn();
+    void finishTurn();
+    const char* skillName() const;
+    int skillCost() const;
     void fleeEnemy();
     bool useItem();
     void useItemByName(const std::string& item);
@@ -58,6 +67,7 @@ private:
     int enemyAttack_ = 0;
     int enemyDefense_ = 0;
     int enemyXp_ = 0;
+    int poisonTurns_ = 0;
     int hp_ = 0;
     int maxHp_ = 0;
     int mp_ = 0;

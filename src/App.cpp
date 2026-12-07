@@ -168,6 +168,9 @@ bool App::runExploration()
         case 7:
             fleeEnemy();
             break;
+        case 8:
+            useSkill();
+            break;
         default:
             ui_.showInvalidChoice();
             break;
@@ -246,6 +249,7 @@ void App::clearEnemy()
     enemyAttack_ = 0;
     enemyDefense_ = 0;
     enemyXp_ = 0;
+    poisonTurns_ = 0;
 }
 
 void App::showInventory() const
@@ -281,15 +285,66 @@ void App::attackEnemy()
         return;
     }
 
-    const int damage = calculateDamage(currentAttack(), enemyDefense_);
+    dealDamage(calculateDamage(currentAttack(), enemyDefense_));
+    consumeElixirTurn();
+    finishTurn();
+}
 
+void App::useSkill()
+{
+    if (enemyName_ == nullptr || enemyHp_ <= 0)
+    {
+        ui_.showNoEnemy();
+        return;
+    }
+
+    const int cost = skillCost();
+    if (mp_ < cost)
+    {
+        ui_.showNotEnoughMp(skillName(), cost, mp_);
+        return;
+    }
+
+    mp_ -= cost;
+    ui_.showSkillUsed(skillName(), cost, mp_);
+
+    switch (playerClass_)
+    {
+    case PlayerClass::Warrior:
+        // Power Strike: double attack, enemy DEF still applies.
+        dealDamage(calculateDamage(currentAttack() * 2, enemyDefense_));
+        break;
+    case PlayerClass::Mage:
+        // Fireball: magic damage ignores enemy DEF.
+        dealDamage(currentAttack() * 2);
+        break;
+    case PlayerClass::Archer:
+        // Poison Arrow: normal hit plus poison over the next turns.
+        dealDamage(calculateDamage(currentAttack(), enemyDefense_));
+        if (enemyHp_ > 0)
+        {
+            poisonTurns_ = poisonDuration_;
+            ui_.showPoisonApplied(enemyName_, poisonDuration_);
+        }
+        break;
+    }
+
+    consumeElixirTurn();
+    finishTurn();
+}
+
+void App::dealDamage(const int damage)
+{
     enemyHp_ -= damage;
     if (enemyHp_ < 0)
     {
         enemyHp_ = 0;
     }
     ui_.showAttack(enemyName_, damage, enemyHp_);
+}
 
+void App::consumeElixirTurn()
+{
     if (elixirTurns_ > 0)
     {
         --elixirTurns_;
@@ -297,6 +352,44 @@ void App::attackEnemy()
         {
             ui_.showElixirExpired();
         }
+    }
+}
+
+const char* App::skillName() const
+{
+    switch (playerClass_)
+    {
+    case PlayerClass::Warrior:
+        return "Power Strike";
+    case PlayerClass::Mage:
+        return "Fireball";
+    case PlayerClass::Archer:
+        return "Poison Arrow";
+    }
+    return "";
+}
+
+int App::skillCost() const
+{
+    switch (playerClass_)
+    {
+    case PlayerClass::Warrior:
+        return 5;
+    case PlayerClass::Mage:
+        return 10;
+    case PlayerClass::Archer:
+        return 8;
+    }
+    return 0;
+}
+
+void App::finishTurn()
+{
+    if (enemyHp_ > 0 && poisonTurns_ > 0)
+    {
+        enemyHp_ = std::max(0, enemyHp_ - poisonDamage_);
+        --poisonTurns_;
+        ui_.showPoisonTick(enemyName_, poisonDamage_, enemyHp_);
     }
 
     if (enemyHp_ <= 0)
@@ -356,7 +449,9 @@ void App::gainXp(const int amount)
         hp_ = std::min(maxHp_, hp_ + 10);
         atk_ += 2;
         def_ += 1;
-        ui_.showLevelUp(level_, maxHp_, atk_, def_);
+        maxMp_ += levelUpMpBonus_;
+        mp_ = maxMp_;
+        ui_.showLevelUp(level_, maxHp_, maxMp_, atk_, def_);
     }
 }
 
