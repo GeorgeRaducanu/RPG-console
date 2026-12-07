@@ -1,0 +1,6 @@
+# Scripts run inside the Linux metrics container; CRLF breaks them
+# ("set: Illegal option -") when the repo is checked out on Windows.
+*.sh text eol=lf
+*.py text eol=lf
+Dockerfile text eol=lf
+docker-compose.yml text eol=lf
