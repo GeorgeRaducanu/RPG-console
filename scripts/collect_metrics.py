@@ -168,7 +168,7 @@ def clangd_analysis(root: Path, build_dir: Path, report_path: Path) -> dict[str,
             match = re.search(r"\b(error|warning|note):", line)
             if match:
                 diagnostics[match.group(1)] += 1
-        if result.returncode != 0:
+        if result.returncode != 0 and has_real_clangd_errors(output):
             failures.append(source_file.relative_to(root).as_posix())
 
     report_path.write_text("\n".join(report_lines) + "\n", encoding="utf-8")
@@ -180,6 +180,26 @@ def clangd_analysis(root: Path, build_dir: Path, report_path: Path) -> dict[str,
         "files_checked": len(source_files),
         "diagnostics_by_severity": dict(sorted(diagnostics.items())),
     }
+
+
+# `clangd --check` also exercises refactoring tweaks at every token. In
+# header-only code (inline bodies, no matching .cpp) the DefineOutline tweak
+# cannot find an implementation file and clangd exits non-zero, although the
+# file parses cleanly. Unresolved index URIs are likewise harmless noise.
+BENIGN_CLANGD_ERRORS = (
+    "tweak: DefineOutline ==> FAIL",
+    "Failed to resolve URI",
+)
+
+
+def has_real_clangd_errors(output: str) -> bool:
+    for line in output.splitlines():
+        if not line.startswith("E["):
+            continue
+        if any(marker in line for marker in BENIGN_CLANGD_ERRORS):
+            continue
+        return True
+    return False
 
 
 def project_source_files(root: Path) -> list[Path]:
