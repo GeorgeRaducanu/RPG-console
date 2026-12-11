@@ -61,3 +61,28 @@ contains the tool outputs:
 
 All source metrics are scoped to `src/`, so generated build files and external
 dependencies are excluded.
+
+## Parity tests
+
+The comparison only makes sense if both branches implement the same game.
+`scripts/parity_test.sh` builds `origin/main` and `origin/main_dp` (or any two
+git refs passed as arguments) into a temporary directory, runs every scenario
+from `tests/parity/` on both, and reports `IDENTIC` or `DIFERIT` per scenario.
+It exits with 1 if any output differs or either game crashes.
+
+```sh
+git fetch
+scripts/parity_test.sh                     # origin/main vs origin/main_dp
+scripts/parity_test.sh main main_dp        # local branches
+```
+
+Each scenario is a text file with one menu choice per line; lines starting
+with `#` are comments. Add a scenario whenever a feature lands on both
+branches.
+
+The compiler must support C++17 `<variant>`. On Windows the MinGW GCC 6.3 in
+`C:\MinGW` is too old for `main_dp`; use the one bundled with CLion:
+
+```sh
+CXX="/c/Program Files/JetBrains/CLion 2026.3.0.1/bin/mingw/bin/g++.exe" scripts/parity_test.sh
+```
