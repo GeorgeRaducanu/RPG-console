@@ -1,0 +1,64 @@
+4,1,18,0,4,"ConsoleUI::showTitle@7-10@/workspace/src/ui/ConsoleUI.cpp","/workspace/src/ui/ConsoleUI.cpp","ConsoleUI::showTitle","ConsoleUI::showTitle() const",7,10
+6,1,30,0,6,"ConsoleUI::showMainMenu@12-17@/workspace/src/ui/ConsoleUI.cpp","/workspace/src/ui/ConsoleUI.cpp","ConsoleUI::showMainMenu","ConsoleUI::showMainMenu() const",12,17
+8,1,42,0,8,"ConsoleUI::showClassMenu@19-26@/workspace/src/ui/ConsoleUI.cpp","/workspace/src/ui/ConsoleUI.cpp","ConsoleUI::showClassMenu","ConsoleUI::showClassMenu() const",19,26
+4,1,28,1,4,"ConsoleUI::showClassSelected@28-31@/workspace/src/ui/ConsoleUI.cpp","/workspace/src/ui/ConsoleUI.cpp","ConsoleUI::showClassSelected","ConsoleUI::showClassSelected( const char * className) const",28,31
+12,1,66,0,12,"ConsoleUI::showExplorationMenu@33-44@/workspace/src/ui/ConsoleUI.cpp","/workspace/src/ui/ConsoleUI.cpp","ConsoleUI::showExplorationMenu","ConsoleUI::showExplorationMenu() const",33,44
+4,1,18,0,4,"ConsoleUI::showNoEnemy@46-49@/workspace/src/ui/ConsoleUI.cpp","/workspace/src/ui/ConsoleUI.cpp","ConsoleUI::showNoEnemy","ConsoleUI::showNoEnemy() const",46,49
+4,1,28,1,4,"ConsoleUI::showEnemyBlocksPath@51-54@/workspace/src/ui/ConsoleUI.cpp","/workspace/src/ui/ConsoleUI.cpp","ConsoleUI::showEnemyBlocksPath","ConsoleUI::showEnemyBlocksPath( const char * enemy) const",51,54
+8,1,48,3,8,"ConsoleUI::showAttack@56-63@/workspace/src/ui/ConsoleUI.cpp","/workspace/src/ui/ConsoleUI.cpp","ConsoleUI::showAttack","ConsoleUI::showAttack( const char * enemy , const int damage , const int remainingHp) const",56,63
+4,1,25,1,4,"ConsoleUI::showEnemyDefeated@65-68@/workspace/src/ui/ConsoleUI.cpp","/workspace/src/ui/ConsoleUI.cpp","ConsoleUI::showEnemyDefeated","ConsoleUI::showEnemyDefeated( const char * enemy) const",65,68
+5,1,48,3,5,"ConsoleUI::showEnemyAttack@70-74@/workspace/src/ui/ConsoleUI.cpp","/workspace/src/ui/ConsoleUI.cpp","ConsoleUI::showEnemyAttack","ConsoleUI::showEnemyAttack( const char * enemy , const int damage , const int remainingHp) const",70,74
+4,1,18,0,4,"ConsoleUI::showPlayerDefeated@76-79@/workspace/src/ui/ConsoleUI.cpp","/workspace/src/ui/ConsoleUI.cpp","ConsoleUI::showPlayerDefeated","ConsoleUI::showPlayerDefeated() const",76,79
+4,1,28,1,4,"ConsoleUI::showFled@81-84@/workspace/src/ui/ConsoleUI.cpp","/workspace/src/ui/ConsoleUI.cpp","ConsoleUI::showFled","ConsoleUI::showFled( const char * enemy) const",81,84
+4,1,28,1,4,"ConsoleUI::showCannotFlee@86-89@/workspace/src/ui/ConsoleUI.cpp","/workspace/src/ui/ConsoleUI.cpp","ConsoleUI::showCannotFlee","ConsoleUI::showCannotFlee( const char * enemy) const",86,89
+5,1,47,3,5,"ConsoleUI::showXpGained@91-95@/workspace/src/ui/ConsoleUI.cpp","/workspace/src/ui/ConsoleUI.cpp","ConsoleUI::showXpGained","ConsoleUI::showXpGained( const int amount , const int xp , const int xpNeeded) const",91,95
+12,1,73,5,12,"ConsoleUI::showLevelUp@97-108@/workspace/src/ui/ConsoleUI.cpp","/workspace/src/ui/ConsoleUI.cpp","ConsoleUI::showLevelUp","ConsoleUI::showLevelUp( const int level , const int maxHp , const int maxMp , const int attack , const int defense) const",97,108
+5,1,48,3,5,"ConsoleUI::showSkillUsed@110-114@/workspace/src/ui/ConsoleUI.cpp","/workspace/src/ui/ConsoleUI.cpp","ConsoleUI::showSkillUsed","ConsoleUI::showSkillUsed( const char * skill , const int cost , const int mp) const",110,114
+5,1,48,3,5,"ConsoleUI::showNotEnoughMp@116-120@/workspace/src/ui/ConsoleUI.cpp","/workspace/src/ui/ConsoleUI.cpp","ConsoleUI::showNotEnoughMp","ConsoleUI::showNotEnoughMp( const char * skill , const int cost , const int mp) const",116,120
+5,1,38,2,5,"ConsoleUI::showPoisonApplied@122-126@/workspace/src/ui/ConsoleUI.cpp","/workspace/src/ui/ConsoleUI.cpp","ConsoleUI::showPoisonApplied","ConsoleUI::showPoisonApplied( const char * enemy , const int turns) const",122,126
+8,1,48,3,8,"ConsoleUI::showPoisonTick@128-135@/workspace/src/ui/ConsoleUI.cpp","/workspace/src/ui/ConsoleUI.cpp","ConsoleUI::showPoisonTick","ConsoleUI::showPoisonTick( const char * enemy , const int damage , const int remainingHp) const",128,135
+6,1,24,0,6,"ConsoleUI::showVictory@137-142@/workspace/src/ui/ConsoleUI.cpp","/workspace/src/ui/ConsoleUI.cpp","ConsoleUI::showVictory","ConsoleUI::showVictory() const",137,142
+6,1,24,0,6,"ConsoleUI::showGameOver@144-149@/workspace/src/ui/ConsoleUI.cpp","/workspace/src/ui/ConsoleUI.cpp","ConsoleUI::showGameOver","ConsoleUI::showGameOver() const",144,149
+10,2,88,1,10,"ConsoleUI::showItemMenu@151-160@/workspace/src/ui/ConsoleUI.cpp","/workspace/src/ui/ConsoleUI.cpp","ConsoleUI::showItemMenu","ConsoleUI::showItemMenu( const std :: vector<std::string> & items) const",151,160
+4,1,28,1,4,"ConsoleUI::showNoItem@162-165@/workspace/src/ui/ConsoleUI.cpp","/workspace/src/ui/ConsoleUI.cpp","ConsoleUI::showNoItem","ConsoleUI::showNoItem( const char * item) const",162,165
+4,1,28,1,4,"ConsoleUI::showUnknownItem@167-170@/workspace/src/ui/ConsoleUI.cpp","/workspace/src/ui/ConsoleUI.cpp","ConsoleUI::showUnknownItem","ConsoleUI::showUnknownItem( const char * item) const",167,170
+4,1,18,0,4,"ConsoleUI::showItemAtFullHealth@172-175@/workspace/src/ui/ConsoleUI.cpp","/workspace/src/ui/ConsoleUI.cpp","ConsoleUI::showItemAtFullHealth","ConsoleUI::showItemAtFullHealth() const",172,175
+5,1,48,3,5,"ConsoleUI::showItemUsed@177-181@/workspace/src/ui/ConsoleUI.cpp","/workspace/src/ui/ConsoleUI.cpp","ConsoleUI::showItemUsed","ConsoleUI::showItemUsed( const char * item , const int healed , const int hp) const",177,181
+5,1,37,2,5,"ConsoleUI::showSwordEquipped@183-187@/workspace/src/ui/ConsoleUI.cpp","/workspace/src/ui/ConsoleUI.cpp","ConsoleUI::showSwordEquipped","ConsoleUI::showSwordEquipped( const int bonus , const int attack) const",183,187
+5,1,37,2,5,"ConsoleUI::showElixirUsed@189-193@/workspace/src/ui/ConsoleUI.cpp","/workspace/src/ui/ConsoleUI.cpp","ConsoleUI::showElixirUsed","ConsoleUI::showElixirUsed( const int bonus , const int turns) const",189,193
+4,1,18,0,4,"ConsoleUI::showElixirAlreadyActive@195-198@/workspace/src/ui/ConsoleUI.cpp","/workspace/src/ui/ConsoleUI.cpp","ConsoleUI::showElixirAlreadyActive","ConsoleUI::showElixirAlreadyActive() const",195,198
+4,1,18,0,4,"ConsoleUI::showElixirExpired@200-203@/workspace/src/ui/ConsoleUI.cpp","/workspace/src/ui/ConsoleUI.cpp","ConsoleUI::showElixirExpired","ConsoleUI::showElixirExpired() const",200,203
+4,1,27,1,4,"ConsoleUI::showRoom@205-208@/workspace/src/ui/ConsoleUI.cpp","/workspace/src/ui/ConsoleUI.cpp","ConsoleUI::showRoom","ConsoleUI::showRoom( const int room) const",205,208
+4,1,38,2,4,"ConsoleUI::showEnemyAppeared@210-213@/workspace/src/ui/ConsoleUI.cpp","/workspace/src/ui/ConsoleUI.cpp","ConsoleUI::showEnemyAppeared","ConsoleUI::showEnemyAppeared( const char * enemy , const int hp) const",210,213
+4,1,18,0,4,"ConsoleUI::showEmptyRoom@215-218@/workspace/src/ui/ConsoleUI.cpp","/workspace/src/ui/ConsoleUI.cpp","ConsoleUI::showEmptyRoom","ConsoleUI::showEmptyRoom() const",215,218
+4,1,28,1,4,"ConsoleUI::showItemFound@220-223@/workspace/src/ui/ConsoleUI.cpp","/workspace/src/ui/ConsoleUI.cpp","ConsoleUI::showItemFound","ConsoleUI::showItemFound( const char * item) const",220,223
+13,3,77,1,14,"ConsoleUI::showInventory@225-238@/workspace/src/ui/ConsoleUI.cpp","/workspace/src/ui/ConsoleUI.cpp","ConsoleUI::showInventory","ConsoleUI::showInventory( const std :: vector<std::string> & items) const",225,238
+27,2,156,11,28,"ConsoleUI::showStatus@240-267@/workspace/src/ui/ConsoleUI.cpp","/workspace/src/ui/ConsoleUI.cpp","ConsoleUI::showStatus","ConsoleUI::showStatus( const char * playerClass , const int level , const int hp , const int maxHp , const int mp , const int maxMp , const int attack , const int defense , const int xp , const int xpNeeded , const int elixirTurns) const",240,267
+4,1,18,0,4,"ConsoleUI::showInvalidChoice@269-272@/workspace/src/ui/ConsoleUI.cpp","/workspace/src/ui/ConsoleUI.cpp","ConsoleUI::showInvalidChoice","ConsoleUI::showInvalidChoice() const",269,272
+4,1,18,0,4,"ConsoleUI::showInputEnded@274-277@/workspace/src/ui/ConsoleUI.cpp","/workspace/src/ui/ConsoleUI.cpp","ConsoleUI::showInputEnded","ConsoleUI::showInputEnded() const",274,277
+21,4,108,1,25,"ConsoleUI::readChoice@279-303@/workspace/src/ui/ConsoleUI.cpp","/workspace/src/ui/ConsoleUI.cpp","ConsoleUI::readChoice","ConsoleUI::readChoice( int & choice) const",279,303
+4,1,24,2,4,"calculateDamage@7-10@/workspace/src/App.cpp","/workspace/src/App.cpp","calculateDamage","calculateDamage( const int attack , const int defense)",7,10
+39,8,137,0,42,"App::run@13-54@/workspace/src/App.cpp","/workspace/src/App.cpp","App::run","App::run()",13,54
+53,9,229,0,57,"App::chooseClass@56-112@/workspace/src/App.cpp","/workspace/src/App.cpp","App::chooseClass","App::chooseClass()",56,112
+62,15,215,0,66,"App::runExploration@114-179@/workspace/src/App.cpp","/workspace/src/App.cpp","App::runExploration","App::runExploration()",114,179
+45,12,198,0,48,"App::advanceRoom@181-228@/workspace/src/App.cpp","/workspace/src/App.cpp","App::advanceRoom","App::advanceRoom()",181,228
+14,1,56,5,14,"App::spawnEnemy@230-243@/workspace/src/App.cpp","/workspace/src/App.cpp","App::spawnEnemy","App::spawnEnemy( const char * name , const int hp , const int attack , const int defense , const int xp)",230,243
+9,1,31,0,9,"App::clearEnemy@245-253@/workspace/src/App.cpp","/workspace/src/App.cpp","App::clearEnemy","App::clearEnemy()",245,253
+4,1,15,0,4,"App::showInventory@255-258@/workspace/src/App.cpp","/workspace/src/App.cpp","App::showInventory","App::showInventory() const",255,258
+5,2,25,0,5,"App::currentAttack@260-264@/workspace/src/App.cpp","/workspace/src/App.cpp","App::currentAttack","App::currentAttack() const",260,264
+13,4,41,0,13,"App::classAttackBonus@266-278@/workspace/src/App.cpp","/workspace/src/App.cpp","App::classAttackBonus","App::classAttackBonus() const",266,278
+11,3,47,0,12,"App::attackEnemy@280-291@/workspace/src/App.cpp","/workspace/src/App.cpp","App::attackEnemy","App::attackEnemy()",280,291
+35,8,166,0,42,"App::useSkill@293-334@/workspace/src/App.cpp","/workspace/src/App.cpp","App::useSkill","App::useSkill()",293,334
+9,2,37,1,9,"App::dealDamage@336-344@/workspace/src/App.cpp","/workspace/src/App.cpp","App::dealDamage","App::dealDamage( const int damage)",336,344
+11,3,32,0,11,"App::consumeElixirTurn@346-356@/workspace/src/App.cpp","/workspace/src/App.cpp","App::consumeElixirTurn","App::consumeElixirTurn()",346,356
+13,4,41,0,13,"App::skillName@358-370@/workspace/src/App.cpp","/workspace/src/App.cpp","App::skillName","App::skillName() const",358,370
+13,4,41,0,13,"App::skillCost@372-384@/workspace/src/App.cpp","/workspace/src/App.cpp","App::skillCost","App::skillCost() const",372,384
+32,7,144,0,34,"App::finishTurn@386-419@/workspace/src/App.cpp","/workspace/src/App.cpp","App::finishTurn","App::finishTurn()",386,419
+15,4,55,0,17,"App::fleeEnemy@421-437@/workspace/src/App.cpp","/workspace/src/App.cpp","App::fleeEnemy","App::fleeEnemy()",421,437
+17,2,94,1,18,"App::gainXp@439-456@/workspace/src/App.cpp","/workspace/src/App.cpp","App::gainXp","App::gainXp( const int amount)",439,456
+4,1,13,0,4,"App::xpNeeded@458-461@/workspace/src/App.cpp","/workspace/src/App.cpp","App::xpNeeded","App::xpNeeded() const",458,461
+28,7,146,0,33,"App::useItem@463-495@/workspace/src/App.cpp","/workspace/src/App.cpp","App::useItem","App::useItem()",463,495
+42,7,213,1,46,"App::useItemByName@497-542@/workspace/src/App.cpp","/workspace/src/App.cpp","App::useItemByName","App::useItemByName( const std :: string & item)",497,542
+13,4,41,0,13,"App::className@544-556@/workspace/src/App.cpp","/workspace/src/App.cpp","App::className","App::className() const",544,556
+15,1,41,0,15,"App::showStatus@558-572@/workspace/src/App.cpp","/workspace/src/App.cpp","App::showStatus","App::showStatus() const",558,572
+5,1,15,0,5,"main@3-7@/workspace/src/main.cpp","/workspace/src/main.cpp","main","main()",3,7

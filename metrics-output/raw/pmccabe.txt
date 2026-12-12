@@ -1,0 +1,76 @@
+Modified McCabe Cyclomatic Complexity
+|   Traditional McCabe Cyclomatic Complexity
+|       |    # Statements in function
+|       |        |   First line of function
+|       |        |       |   # lines in function
+|       |        |       |       |  filename(definition line number):function
+|       |        |       |       |           |
+1	1	1	7	4	/workspace/src/App.cpp(7): anonymous_namespace::calculateDamage
+8	8	19	13	42	/workspace/src/App.cpp(13): App::run
+7	9	38	56	57	/workspace/src/App.cpp(56): App::chooseClass
+8	15	36	114	66	/workspace/src/App.cpp(114): App::runExploration
+5	12	28	181	48	/workspace/src/App.cpp(181): App::advanceRoom
+1	1	6	230	14	/workspace/src/App.cpp(230): App::spawnEnemy
+1	1	6	245	9	/workspace/src/App.cpp(245): App::clearEnemy
+1	1	1	255	4	/workspace/src/App.cpp(255): App::showInventory
+2	2	2	260	5	/workspace/src/App.cpp(260): App::currentAttack
+2	4	5	266	13	/workspace/src/App.cpp(266): App::classAttackBonus
+3	3	6	280	12	/workspace/src/App.cpp(280): App::attackEnemy
+6	8	21	293	42	/workspace/src/App.cpp(293): App::useSkill
+2	2	4	336	9	/workspace/src/App.cpp(336): App::dealDamage
+3	3	4	346	11	/workspace/src/App.cpp(346): App::consumeElixirTurn
+2	4	5	358	13	/workspace/src/App.cpp(358): App::skillName
+2	4	5	372	13	/workspace/src/App.cpp(372): App::skillCost
+7	7	19	386	34	/workspace/src/App.cpp(386): App::finishTurn
+4	4	8	421	17	/workspace/src/App.cpp(421): App::fleeEnemy
+2	2	12	439	18	/workspace/src/App.cpp(439): App::gainXp
+1	1	1	458	4	/workspace/src/App.cpp(458): App::xpNeeded
+7	7	16	463	33	/workspace/src/App.cpp(463): App::useItem
+7	7	27	497	46	/workspace/src/App.cpp(497): App::useItemByName
+2	4	5	544	13	/workspace/src/App.cpp(544): App::className
+1	1	1	558	15	/workspace/src/App.cpp(558): App::showStatus
+85	111	300	1	572	/workspace/src/App.cpp
+0	0	1	1	81	/workspace/src/App.h
+1	1	2	3	5	/workspace/src/main.cpp(3): main
+1	1	3	1	7	/workspace/src/main.cpp
+1	1	1	7	4	/workspace/src/ui/ConsoleUI.cpp(7): ConsoleUI::showTitle
+1	1	1	12	6	/workspace/src/ui/ConsoleUI.cpp(12): ConsoleUI::showMainMenu
+1	1	1	19	8	/workspace/src/ui/ConsoleUI.cpp(19): ConsoleUI::showClassMenu
+1	1	1	28	4	/workspace/src/ui/ConsoleUI.cpp(28): ConsoleUI::showClassSelected
+1	1	1	33	12	/workspace/src/ui/ConsoleUI.cpp(33): ConsoleUI::showExplorationMenu
+1	1	1	46	4	/workspace/src/ui/ConsoleUI.cpp(46): ConsoleUI::showNoEnemy
+1	1	1	51	4	/workspace/src/ui/ConsoleUI.cpp(51): ConsoleUI::showEnemyBlocksPath
+1	1	1	56	8	/workspace/src/ui/ConsoleUI.cpp(56): ConsoleUI::showAttack
+1	1	1	65	4	/workspace/src/ui/ConsoleUI.cpp(65): ConsoleUI::showEnemyDefeated
+1	1	1	70	5	/workspace/src/ui/ConsoleUI.cpp(70): ConsoleUI::showEnemyAttack
+1	1	1	76	4	/workspace/src/ui/ConsoleUI.cpp(76): ConsoleUI::showPlayerDefeated
+1	1	1	81	4	/workspace/src/ui/ConsoleUI.cpp(81): ConsoleUI::showFled
+1	1	1	86	4	/workspace/src/ui/ConsoleUI.cpp(86): ConsoleUI::showCannotFlee
+1	1	1	91	5	/workspace/src/ui/ConsoleUI.cpp(91): ConsoleUI::showXpGained
+1	1	1	97	12	/workspace/src/ui/ConsoleUI.cpp(97): ConsoleUI::showLevelUp
+1	1	1	110	5	/workspace/src/ui/ConsoleUI.cpp(110): ConsoleUI::showSkillUsed
+1	1	1	116	5	/workspace/src/ui/ConsoleUI.cpp(116): ConsoleUI::showNotEnoughMp
+1	1	1	122	5	/workspace/src/ui/ConsoleUI.cpp(122): ConsoleUI::showPoisonApplied
+1	1	1	128	8	/workspace/src/ui/ConsoleUI.cpp(128): ConsoleUI::showPoisonTick
+1	1	1	137	6	/workspace/src/ui/ConsoleUI.cpp(137): ConsoleUI::showVictory
+1	1	1	144	6	/workspace/src/ui/ConsoleUI.cpp(144): ConsoleUI::showGameOver
+2	2	6	151	10	/workspace/src/ui/ConsoleUI.cpp(151): ConsoleUI::showItemMenu
+1	1	1	162	4	/workspace/src/ui/ConsoleUI.cpp(162): ConsoleUI::showNoItem
+1	1	1	167	4	/workspace/src/ui/ConsoleUI.cpp(167): ConsoleUI::showUnknownItem
+1	1	1	172	4	/workspace/src/ui/ConsoleUI.cpp(172): ConsoleUI::showItemAtFullHealth
+1	1	1	177	5	/workspace/src/ui/ConsoleUI.cpp(177): ConsoleUI::showItemUsed
+1	1	1	183	5	/workspace/src/ui/ConsoleUI.cpp(183): ConsoleUI::showSwordEquipped
+1	1	1	189	5	/workspace/src/ui/ConsoleUI.cpp(189): ConsoleUI::showElixirUsed
+1	1	1	195	4	/workspace/src/ui/ConsoleUI.cpp(195): ConsoleUI::showElixirAlreadyActive
+1	1	1	200	4	/workspace/src/ui/ConsoleUI.cpp(200): ConsoleUI::showElixirExpired
+1	1	1	205	4	/workspace/src/ui/ConsoleUI.cpp(205): ConsoleUI::showRoom
+1	1	1	210	4	/workspace/src/ui/ConsoleUI.cpp(210): ConsoleUI::showEnemyAppeared
+1	1	1	215	4	/workspace/src/ui/ConsoleUI.cpp(215): ConsoleUI::showEmptyRoom
+1	1	1	220	4	/workspace/src/ui/ConsoleUI.cpp(220): ConsoleUI::showItemFound
+3	3	6	225	14	/workspace/src/ui/ConsoleUI.cpp(225): ConsoleUI::showInventory
+2	2	4	240	28	/workspace/src/ui/ConsoleUI.cpp(240): ConsoleUI::showStatus
+1	1	1	269	4	/workspace/src/ui/ConsoleUI.cpp(269): ConsoleUI::showInvalidChoice
+1	1	1	274	4	/workspace/src/ui/ConsoleUI.cpp(274): ConsoleUI::showInputEnded
+4	4	12	279	25	/workspace/src/ui/ConsoleUI.cpp(279): ConsoleUI::readChoice
+46	46	102	1	303	/workspace/src/ui/ConsoleUI.cpp
+0	0	1	1	66	/workspace/src/ui/ConsoleUI.h

@@ -1,0 +1,84 @@
+{
+  "clangd": {
+    "diagnostics_by_severity": {},
+    "files_checked": 5
+  },
+  "classes": {
+    "class_declarations": 2,
+    "class_like_declarations": 2,
+    "struct_declarations": 0
+  },
+  "compile_database": "build-metrics/compile_commands.json",
+  "cppcheck_findings_by_severity": {},
+  "cyclomatic_complexity": {
+    "function_count": 64,
+    "max_complexity_functions": [
+      {
+        "complexity": 15,
+        "file": "src/App.cpp",
+        "name": "App::runExploration"
+      },
+      {
+        "complexity": 12,
+        "file": "src/App.cpp",
+        "name": "App::advanceRoom"
+      },
+      {
+        "complexity": 9,
+        "file": "src/App.cpp",
+        "name": "App::chooseClass"
+      },
+      {
+        "complexity": 8,
+        "file": "src/App.cpp",
+        "name": "App::run"
+      },
+      {
+        "complexity": 8,
+        "file": "src/App.cpp",
+        "name": "App::useSkill"
+      }
+    ],
+    "maximum": 15,
+    "mean": 2.47,
+    "total": 158
+  },
+  "duplication": {
+    "clones": 1,
+    "duplicated_lines": 11,
+    "percentage": 1.2571428571428571,
+    "report": "raw/jscpd/jscpd-report.json"
+  },
+  "loc": {
+    "cpp": {
+      "code": 774,
+      "nFiles": 3
+    },
+    "headers": {
+      "code": 136,
+      "nFiles": 2
+    },
+    "total": {
+      "code": 910,
+      "nFiles": 5
+    }
+  },
+  "pmccabe": {
+    "function_count": 64,
+    "maximum_modified": 8,
+    "maximum_traditional": 15,
+    "total_modified": 132,
+    "total_traditional": 158
+  },
+  "source_scope": "src/",
+  "tool_versions": {
+    "clangd": "Debian clangd version 14.0.6",
+    "cloc": "1.96",
+    "cmake": "cmake version 3.25.1",
+    "cppcheck": "Cppcheck 2.10",
+    "ctags": "Universal Ctags 5.9.0, Copyright (C) 2015 Universal Ctags Team",
+    "jscpd": "jscpd 5.4.3",
+    "lizard": "1.26.1",
+    "pmccabe": "@(#) pmccabe 2.8"
+  }
+}

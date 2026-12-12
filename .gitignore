@@ -42,7 +42,6 @@
 build/
 Build/
 build-*/
-metrics-output/
 
 # CMake generated files
 CMakeFiles/

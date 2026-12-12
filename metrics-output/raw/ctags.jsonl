@@ -1,0 +1,2 @@
+{"_type": "tag", "name": "App", "path": "/workspace/src/App.h", "pattern": "/^class App$/", "kind": "class"}
+{"_type": "tag", "name": "ConsoleUI", "path": "/workspace/src/ui/ConsoleUI.h", "pattern": "/^class ConsoleUI$/", "kind": "class"}

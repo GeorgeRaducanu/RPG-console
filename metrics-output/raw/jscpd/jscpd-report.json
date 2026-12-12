@@ -1,0 +1,71 @@
+{
+  "duplicates": [
+    {
+      "firstFile": {
+        "end": 70,
+        "endLoc": {
+          "column": 53,
+          "line": 70,
+          "position": 1417
+        },
+        "name": "App.cpp",
+        "start": 60,
+        "startLoc": {
+          "column": 25,
+          "line": 60,
+          "position": 1116
+        }
+      },
+      "format": "cpp",
+      "fragment": "        ui_.showClassMenu();\n\n        int choice = 0;\n        const ConsoleUI::InputResult result = ui_.readChoice(choice);\n        if (result == ConsoleUI::InputResult::EndOfInput)\n        {\n            ui_.showInputEnded();\n            return false;\n        }\n\n        if (result == ConsoleUI::InputResult::Invalid ||",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 11,
+      "secondFile": {
+        "end": 139,
+        "endLoc": {
+          "column": 53,
+          "line": 139,
+          "position": 3070
+        },
+        "name": "App.cpp",
+        "start": 129,
+        "startLoc": {
+          "column": 31,
+          "line": 129,
+          "position": 2769
+        }
+      },
+      "tokens": 58
+    }
+  ],
+  "statistics": {
+    "detectionDate": "2026-12-12T07:11:23.733Z",
+    "formats": {
+      "cpp": {
+        "clones": 1,
+        "duplicatedLines": 11,
+        "duplicatedTokens": 58,
+        "lines": 875,
+        "newClones": 0,
+        "newDuplicatedLines": 0,
+        "percentage": 1.2571428571428571,
+        "percentageTokens": 1.4521782674011017,
+        "sources": 2,
+        "tokens": 3994
+      }
+    },
+    "total": {
+      "clones": 1,
+      "duplicatedLines": 11,
+      "duplicatedTokens": 58,
+      "lines": 875,
+      "newClones": 0,
+      "newDuplicatedLines": 0,
+      "percentage": 1.2571428571428571,
+      "percentageTokens": 1.4521782674011017,
+      "sources": 2,
+      "tokens": 3994
+    }
+  }
+}
