@@ -1,0 +1,10 @@
+{
+  "clangd": "Debian clangd version 14.0.6",
+  "cloc": "1.96",
+  "cmake": "cmake version 3.25.1",
+  "cppcheck": "Cppcheck 2.10",
+  "ctags": "Universal Ctags 5.9.0, Copyright (C) 2015 Universal Ctags Team",
+  "jscpd": "jscpd 5.4.3",
+  "lizard": "1.26.1",
+  "pmccabe": "@(#) pmccabe 2.8"
+}

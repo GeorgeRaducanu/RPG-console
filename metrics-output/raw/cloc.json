@@ -1,0 +1,23 @@
+{"header" : {
+  "cloc_url"           : "github.com/AlDanial/cloc",
+  "cloc_version"       : "1.96",
+  "elapsed_seconds"    : 1.8606288433075,
+  "n_files"            : 85,
+  "n_lines"            : 2547,
+  "files_per_second"   : 45.6834797040457,
+  "lines_per_second"   : 1368.89203301417},
+"C++" :{
+  "nFiles": 36,
+  "blank": 236,
+  "comment": 5,
+  "code": 1416},
+"C/C++ Header" :{
+  "nFiles": 49,
+  "blank": 153,
+  "comment": 4,
+  "code": 733},
+"SUM": {
+  "blank": 389,
+  "comment": 9,
+  "code": 2149,
+  "nFiles": 85} }

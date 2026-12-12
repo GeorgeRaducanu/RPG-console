@@ -1,0 +1,109 @@
+{
+  "duplicates": [
+    {
+      "firstFile": {
+        "end": 162,
+        "endLoc": {
+          "column": 49,
+          "line": 162,
+          "position": 4137
+        },
+        "name": "App.cpp",
+        "start": 153,
+        "startLoc": {
+          "column": 21,
+          "line": 153,
+          "position": 3868
+        }
+      },
+      "format": "cpp",
+      "fragment": "    ui_.showClassMenu();\n\n    int choice = 0;\n    const ConsoleUI::InputResult result = ui_.readChoice(choice);\n    if (result == ConsoleUI::InputResult::EndOfInput)\n    {\n        ui_.showInputEnded();\n        return nullptr;\n    }\n    if (result == ConsoleUI::InputResult::Invalid ||",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 10,
+      "secondFile": {
+        "end": 228,
+        "endLoc": {
+          "column": 49,
+          "line": 228,
+          "position": 6082
+        },
+        "name": "App.cpp",
+        "start": 219,
+        "startLoc": {
+          "column": 27,
+          "line": 219,
+          "position": 5813
+        }
+      },
+      "tokens": 58
+    },
+    {
+      "firstFile": {
+        "end": 24,
+        "endLoc": {
+          "column": 11,
+          "line": 24,
+          "position": 509
+        },
+        "name": "core/Inventory.cpp",
+        "start": 18,
+        "startLoc": {
+          "column": 34,
+          "line": 18,
+          "position": 314
+        }
+      },
+      "format": "cpp",
+      "fragment": "    const auto item = std::find_if(\n        items_.begin(),\n        items_.end(),\n        [itemName](const std::unique_ptr<Item>& value)\n        {\n            return std::strcmp(value->getName(), itemName) == 0;\n        });",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 7,
+      "secondFile": {
+        "end": 42,
+        "endLoc": {
+          "column": 11,
+          "line": 42,
+          "position": 903
+        },
+        "name": "core/Inventory.cpp",
+        "start": 36,
+        "startLoc": {
+          "column": 22,
+          "line": 36,
+          "position": 708
+        }
+      },
+      "tokens": 51
+    }
+  ],
+  "statistics": {
+    "detectionDate": "2026-12-12T07:08:16.257Z",
+    "formats": {
+      "cpp": {
+        "clones": 2,
+        "duplicatedLines": 17,
+        "duplicatedTokens": 109,
+        "lines": 1501,
+        "newClones": 0,
+        "newDuplicatedLines": 0,
+        "percentage": 1.1325782811459029,
+        "percentageTokens": 1.5856851905731741,
+        "sources": 17,
+        "tokens": 6874
+      }
+    },
+    "total": {
+      "clones": 2,
+      "duplicatedLines": 17,
+      "duplicatedTokens": 109,
+      "lines": 1501,
+      "newClones": 0,
+      "newDuplicatedLines": 0,
+      "percentage": 1.1325782811459029,
+      "percentageTokens": 1.5856851905731741,
+      "sources": 17,
+      "tokens": 6874
+    }
+  }
+}

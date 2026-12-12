@@ -1,0 +1,65 @@
+{"_type": "tag", "name": "App", "path": "/workspace/src/App.h", "pattern": "/^class App$/", "kind": "class"}
+{"_type": "tag", "name": "Archer", "path": "/workspace/src/core/Archer.h", "pattern": "/^class Archer : public Character$/", "kind": "class"}
+{"_type": "tag", "name": "ArcherFactory", "path": "/workspace/src/factory/character/ArcherFactory.h", "pattern": "/^class ArcherFactory : public CharacterFactory$/", "kind": "class"}
+{"_type": "tag", "name": "AttackBonusDecorator", "path": "/workspace/src/combat/AttackBonusDecorator.h", "pattern": "/^class AttackBonusDecorator final : public AttackStrategy$/", "kind": "class"}
+{"_type": "tag", "name": "AttackCommand", "path": "/workspace/src/combat/AttackCommand.h", "pattern": "/^class AttackCommand : public Command$/", "kind": "class"}
+{"_type": "tag", "name": "AttackReceiver", "path": "/workspace/src/combat/AttackReceiver.h", "pattern": "/^class AttackReceiver : public CombatSubject$/", "kind": "class"}
+{"_type": "tag", "name": "AttackStrategy", "path": "/workspace/src/combat/AttackStrategy.h", "pattern": "/^class AttackStrategy$/", "kind": "class"}
+{"_type": "tag", "name": "BattleState", "path": "/workspace/src/App.cpp", "pattern": "/^class App::BattleState final : public App::State$/", "file": true, "kind": "class", "scope": "App", "scopeKind": "class"}
+{"_type": "tag", "name": "Character", "path": "/workspace/src/core/Character.h", "pattern": "/^class Character$/", "kind": "class"}
+{"_type": "tag", "name": "CharacterFactory", "path": "/workspace/src/factory/character/CharacterFactory.h", "pattern": "/^class CharacterFactory$/", "kind": "class"}
+{"_type": "tag", "name": "ClassSelectionState", "path": "/workspace/src/App.cpp", "pattern": "/^class App::ClassSelectionState final : public App::State$/", "file": true, "kind": "class", "scope": "App", "scopeKind": "class"}
+{"_type": "tag", "name": "CombatObserver", "path": "/workspace/src/combat/CombatObserver.h", "pattern": "/^class CombatObserver$/", "kind": "class"}
+{"_type": "tag", "name": "CombatSubject", "path": "/workspace/src/combat/CombatSubject.h", "pattern": "/^class CombatSubject$/", "kind": "class"}
+{"_type": "tag", "name": "Command", "path": "/workspace/src/combat/Command.h", "pattern": "/^class Command$/", "kind": "class"}
+{"_type": "tag", "name": "ConsoleCombatObserver", "path": "/workspace/src/ui/ConsoleCombatObserver.h", "pattern": "/^class ConsoleCombatObserver final : public CombatObserver$/", "kind": "class"}
+{"_type": "tag", "name": "ConsoleUI", "path": "/workspace/src/ui/ConsoleUI.h", "pattern": "/^class ConsoleUI$/", "kind": "class"}
+{"_type": "tag", "name": "Dragon", "path": "/workspace/src/core/Dragon.h", "pattern": "/^class Dragon : public Enemy$/", "kind": "class"}
+{"_type": "tag", "name": "DragonFactory", "path": "/workspace/src/factory/enemy/DragonFactory.h", "pattern": "/^class DragonFactory : public EnemyFactory$/", "kind": "class"}
+{"_type": "tag", "name": "Elixir", "path": "/workspace/src/core/Elixir.h", "pattern": "/^class Elixir : public Item$/", "kind": "class"}
+{"_type": "tag", "name": "ElixirExpiredEvent", "path": "/workspace/src/combat/CombatEvent.h", "pattern": "/^struct ElixirExpiredEvent$/", "kind": "struct"}
+{"_type": "tag", "name": "ElixirFactory", "path": "/workspace/src/factory/item/ElixirFactory.h", "pattern": "/^class ElixirFactory : public ItemFactory$/", "kind": "class"}
+{"_type": "tag", "name": "EndState", "path": "/workspace/src/App.cpp", "pattern": "/^class App::EndState final : public App::State$/", "file": true, "kind": "class", "scope": "App", "scopeKind": "class"}
+{"_type": "tag", "name": "Enemy", "path": "/workspace/src/core/Enemy.h", "pattern": "/^class Enemy$/", "kind": "class"}
+{"_type": "tag", "name": "EnemyAttackEvent", "path": "/workspace/src/combat/CombatEvent.h", "pattern": "/^struct EnemyAttackEvent$/", "kind": "struct"}
+{"_type": "tag", "name": "EnemyDefeatedEvent", "path": "/workspace/src/combat/CombatEvent.h", "pattern": "/^struct EnemyDefeatedEvent$/", "kind": "struct"}
+{"_type": "tag", "name": "EnemyFactory", "path": "/workspace/src/factory/enemy/EnemyFactory.h", "pattern": "/^class EnemyFactory$/", "kind": "class"}
+{"_type": "tag", "name": "ExplorationState", "path": "/workspace/src/App.cpp", "pattern": "/^class App::ExplorationState final : public App::State$/", "file": true, "kind": "class", "scope": "App", "scopeKind": "class"}
+{"_type": "tag", "name": "FireballSkill", "path": "/workspace/src/combat/FireballSkill.h", "pattern": "/^class FireballSkill final : public SkillStrategy$/", "kind": "class"}
+{"_type": "tag", "name": "Goblin", "path": "/workspace/src/core/Goblin.h", "pattern": "/^class Goblin : public Enemy$/", "kind": "class"}
+{"_type": "tag", "name": "GoblinFactory", "path": "/workspace/src/factory/enemy/GoblinFactory.h", "pattern": "/^class GoblinFactory : public EnemyFactory$/", "kind": "class"}
+{"_type": "tag", "name": "Inventory", "path": "/workspace/src/core/Inventory.h", "pattern": "/^class Inventory$/", "kind": "class"}
+{"_type": "tag", "name": "Item", "path": "/workspace/src/core/Item.h", "pattern": "/^class Item$/", "kind": "class"}
+{"_type": "tag", "name": "ItemFactory", "path": "/workspace/src/factory/item/ItemFactory.h", "pattern": "/^class ItemFactory$/", "kind": "class"}
+{"_type": "tag", "name": "LevelUpEvent", "path": "/workspace/src/combat/CombatEvent.h", "pattern": "/^struct LevelUpEvent$/", "kind": "struct"}
+{"_type": "tag", "name": "Mage", "path": "/workspace/src/core/Mage.h", "pattern": "/^class Mage : public Character$/", "kind": "class"}
+{"_type": "tag", "name": "MageFactory", "path": "/workspace/src/factory/character/MageFactory.h", "pattern": "/^class MageFactory : public CharacterFactory$/", "kind": "class"}
+{"_type": "tag", "name": "MagicAttackStrategy", "path": "/workspace/src/combat/MagicAttackStrategy.h", "pattern": "/^class MagicAttackStrategy : public AttackStrategy$/", "kind": "class"}
+{"_type": "tag", "name": "MainMenuState", "path": "/workspace/src/App.cpp", "pattern": "/^class App::MainMenuState final : public App::State$/", "file": true, "kind": "class", "scope": "App", "scopeKind": "class"}
+{"_type": "tag", "name": "MeleeAttackStrategy", "path": "/workspace/src/combat/MeleeAttackStrategy.h", "pattern": "/^class MeleeAttackStrategy : public AttackStrategy$/", "kind": "class"}
+{"_type": "tag", "name": "NoEnemyEvent", "path": "/workspace/src/combat/CombatEvent.h", "pattern": "/^struct NoEnemyEvent$/", "kind": "struct"}
+{"_type": "tag", "name": "NotEnoughMpEvent", "path": "/workspace/src/combat/CombatEvent.h", "pattern": "/^struct NotEnoughMpEvent$/", "kind": "struct"}
+{"_type": "tag", "name": "Orc", "path": "/workspace/src/core/Orc.h", "pattern": "/^class Orc : public Enemy$/", "kind": "class"}
+{"_type": "tag", "name": "OrcFactory", "path": "/workspace/src/factory/enemy/OrcFactory.h", "pattern": "/^class OrcFactory : public EnemyFactory$/", "kind": "class"}
+{"_type": "tag", "name": "PlayerAttackEvent", "path": "/workspace/src/combat/CombatEvent.h", "pattern": "/^struct PlayerAttackEvent$/", "kind": "struct"}
+{"_type": "tag", "name": "PlayerDefeatedEvent", "path": "/workspace/src/combat/CombatEvent.h", "pattern": "/^struct PlayerDefeatedEvent$/", "kind": "struct"}
+{"_type": "tag", "name": "PoisonAppliedEvent", "path": "/workspace/src/combat/CombatEvent.h", "pattern": "/^struct PoisonAppliedEvent$/", "kind": "struct"}
+{"_type": "tag", "name": "PoisonArrowSkill", "path": "/workspace/src/combat/PoisonArrowSkill.h", "pattern": "/^class PoisonArrowSkill final : public SkillStrategy$/", "kind": "class"}
+{"_type": "tag", "name": "PoisonDecorator", "path": "/workspace/src/combat/PoisonDecorator.h", "pattern": "/^class PoisonDecorator final : public Enemy$/", "kind": "class"}
+{"_type": "tag", "name": "PoisonTickEvent", "path": "/workspace/src/combat/CombatEvent.h", "pattern": "/^struct PoisonTickEvent$/", "kind": "struct"}
+{"_type": "tag", "name": "Potion", "path": "/workspace/src/core/Potion.h", "pattern": "/^class Potion : public Item$/", "kind": "class"}
+{"_type": "tag", "name": "PotionFactory", "path": "/workspace/src/factory/item/PotionFactory.h", "pattern": "/^class PotionFactory : public ItemFactory$/", "kind": "class"}
+{"_type": "tag", "name": "PowerStrikeSkill", "path": "/workspace/src/combat/PowerStrikeSkill.h", "pattern": "/^class PowerStrikeSkill final : public SkillStrategy$/", "kind": "class"}
+{"_type": "tag", "name": "RangedAttackStrategy", "path": "/workspace/src/combat/RangedAttackStrategy.h", "pattern": "/^class RangedAttackStrategy : public AttackStrategy$/", "kind": "class"}
+{"_type": "tag", "name": "SkillCommand", "path": "/workspace/src/combat/SkillCommand.h", "pattern": "/^class SkillCommand : public Command$/", "kind": "class"}
+{"_type": "tag", "name": "SkillStrategy", "path": "/workspace/src/combat/SkillStrategy.h", "pattern": "/^class SkillStrategy$/", "kind": "class"}
+{"_type": "tag", "name": "SkillUsedEvent", "path": "/workspace/src/combat/CombatEvent.h", "pattern": "/^struct SkillUsedEvent$/", "kind": "struct"}
+{"_type": "tag", "name": "State", "path": "/workspace/src/App.cpp", "pattern": "/^class App::State$/", "file": true, "kind": "class", "scope": "App", "scopeKind": "class"}
+{"_type": "tag", "name": "Stats", "path": "/workspace/src/core/Stats.h", "pattern": "/^struct Stats$/", "kind": "struct"}
+{"_type": "tag", "name": "Sword", "path": "/workspace/src/core/Sword.h", "pattern": "/^class Sword : public Item$/", "kind": "class"}
+{"_type": "tag", "name": "SwordFactory", "path": "/workspace/src/factory/item/SwordFactory.h", "pattern": "/^class SwordFactory : public ItemFactory$/", "kind": "class"}
+{"_type": "tag", "name": "UseItemCommand", "path": "/workspace/src/combat/UseItemCommand.h", "pattern": "/^class UseItemCommand : public Command$/", "kind": "class"}
+{"_type": "tag", "name": "UseItemReceiver", "path": "/workspace/src/combat/UseItemReceiver.h", "pattern": "/^class UseItemReceiver$/", "kind": "class"}
+{"_type": "tag", "name": "Warrior", "path": "/workspace/src/core/Warrior.h", "pattern": "/^class Warrior : public Character$/", "kind": "class"}
+{"_type": "tag", "name": "WarriorFactory", "path": "/workspace/src/factory/character/WarriorFactory.h", "pattern": "/^class WarriorFactory : public CharacterFactory$/", "kind": "class"}
+{"_type": "tag", "name": "XpGainedEvent", "path": "/workspace/src/combat/CombatEvent.h", "pattern": "/^struct XpGainedEvent$/", "kind": "struct"}

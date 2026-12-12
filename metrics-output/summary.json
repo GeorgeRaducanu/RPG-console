@@ -1,0 +1,86 @@
+{
+  "clangd": {
+    "diagnostics_by_severity": {},
+    "files_checked": 85
+  },
+  "classes": {
+    "class_declarations": 52,
+    "class_like_declarations": 65,
+    "struct_declarations": 13
+  },
+  "compile_database": "build-metrics/compile_commands.json",
+  "cppcheck_findings_by_severity": {
+    "style": 1
+  },
+  "cyclomatic_complexity": {
+    "function_count": 155,
+    "max_complexity_functions": [
+      {
+        "complexity": 19,
+        "file": "src/App.cpp",
+        "name": "App::handleExplorationTurn"
+      },
+      {
+        "complexity": 13,
+        "file": "src/ui/ConsoleCombatObserver.cpp",
+        "name": "ConsoleCombatObserver::onCombatEvent"
+      },
+      {
+        "complexity": 12,
+        "file": "src/App.cpp",
+        "name": "App::advanceRoom"
+      },
+      {
+        "complexity": 8,
+        "file": "src/App.cpp",
+        "name": "App::handleClassSelection"
+      },
+      {
+        "complexity": 8,
+        "file": "src/App.cpp",
+        "name": "App::stateAfterCombatAction"
+      }
+    ],
+    "maximum": 19,
+    "mean": 1.72,
+    "total": 267
+  },
+  "duplication": {
+    "clones": 2,
+    "duplicated_lines": 17,
+    "percentage": 1.1325782811459029,
+    "report": "raw/jscpd/jscpd-report.json"
+  },
+  "loc": {
+    "cpp": {
+      "code": 1416,
+      "nFiles": 36
+    },
+    "headers": {
+      "code": 733,
+      "nFiles": 49
+    },
+    "total": {
+      "code": 2149,
+      "nFiles": 85
+    }
+  },
+  "pmccabe": {
+    "function_count": 150,
+    "maximum_modified": 19,
+    "maximum_traditional": 19,
+    "total_modified": 247,
+    "total_traditional": 256
+  },
+  "source_scope": "src/",
+  "tool_versions": {
+    "clangd": "Debian clangd version 14.0.6",
+    "cloc": "1.96",
+    "cmake": "cmake version 3.25.1",
+    "cppcheck": "Cppcheck 2.10",
+    "ctags": "Universal Ctags 5.9.0, Copyright (C) 2015 Universal Ctags Team",
+    "jscpd": "jscpd 5.4.3",
+    "lizard": "1.26.1",
+    "pmccabe": "@(#) pmccabe 2.8"
+  }
+}

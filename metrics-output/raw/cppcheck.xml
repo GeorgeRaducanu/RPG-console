@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<results version="2">
+    <cppcheck version="2.10"/>
+    <errors>
+        <error id="useStlAlgorithm" severity="style" msg="Consider using std::transform algorithm instead of a raw loop." verbose="Consider using std::transform algorithm instead of a raw loop." cwe="398" file0="/workspace/src/core/Inventory.cpp">
+            <location file="/workspace/src/core/Inventory.cpp" line="52" column="15"/>
+        </error>
+    </errors>
+</results>

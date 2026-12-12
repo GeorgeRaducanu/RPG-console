@@ -1,0 +1,242 @@
+Modified McCabe Cyclomatic Complexity
+|   Traditional McCabe Cyclomatic Complexity
+|       |    # Statements in function
+|       |        |   First line of function
+|       |        |       |   # lines in function
+|       |        |       |       |  filename(definition line number):function
+|       |        |       |       |           |
+1	1	8	111	20	/workspace/src/App.cpp(111): App::App
+1	1	1	132	4	/workspace/src/App.cpp(132): App::~App
+2	2	6	137	13	/workspace/src/App.cpp(137): App::run
+6	8	35	151	51	/workspace/src/App.cpp(151): App::handleClassSelection
+19	19	47	203	94	/workspace/src/App.cpp(203): App::handleExplorationTurn
+8	8	7	298	16	/workspace/src/App.cpp(298): App::stateAfterCombatAction
+5	12	36	315	71	/workspace/src/App.cpp(315): App::advanceRoom
+4	4	8	387	17	/workspace/src/App.cpp(387): App::fleeEnemy
+1	1	1	405	4	/workspace/src/App.cpp(405): App::showInventory
+2	2	4	410	10	/workspace/src/App.cpp(410): App::currentAttack
+1	1	1	421	4	/workspace/src/App.cpp(421): App::xpNeeded
+1	1	2	426	16	/workspace/src/App.cpp(426): App::showStatus
+51	60	184	1	441	/workspace/src/App.cpp
+0	0	1	1	67	/workspace/src/App.h
+1	1	2	3	7	/workspace/src/combat/AttackBonusDecorator.cpp(3): AttackBonusDecorator::AttackBonusDecorator
+1	1	3	11	6	/workspace/src/combat/AttackBonusDecorator.cpp(11): AttackBonusDecorator::calculateDamage
+2	2	7	1	16	/workspace/src/combat/AttackBonusDecorator.cpp
+0	0	3	1	15	/workspace/src/combat/AttackBonusDecorator.h
+1	1	1	5	4	/workspace/src/combat/AttackCommand.cpp(5): AttackCommand::AttackCommand
+1	1	1	10	4	/workspace/src/combat/AttackCommand.cpp(10): AttackCommand::execute
+2	2	4	1	13	/workspace/src/combat/AttackCommand.cpp
+0	0	2	1	15	/workspace/src/combat/AttackCommand.h
+1	1	9	15	21	/workspace/src/combat/AttackReceiver.cpp(15): AttackReceiver::AttackReceiver
+4	4	8	37	17	/workspace/src/combat/AttackReceiver.cpp(37): AttackReceiver::attack
+7	7	18	55	35	/workspace/src/combat/AttackReceiver.cpp(55): AttackReceiver::useSkill
+2	2	4	91	10	/workspace/src/combat/AttackReceiver.cpp(91): AttackReceiver::currentAttackPower
+1	1	2	102	6	/workspace/src/combat/AttackReceiver.cpp(102): AttackReceiver::dealDamage
+2	2	4	109	18	/workspace/src/combat/AttackReceiver.cpp(109): AttackReceiver::applyPoison
+3	3	4	128	11	/workspace/src/combat/AttackReceiver.cpp(128): AttackReceiver::consumeElixirTurn
+6	6	18	140	35	/workspace/src/combat/AttackReceiver.cpp(140): AttackReceiver::finishTurn
+2	2	13	176	22	/workspace/src/combat/AttackReceiver.cpp(176): AttackReceiver::gainXp
+28	28	89	1	197	/workspace/src/combat/AttackReceiver.cpp
+0	0	5	1	46	/workspace/src/combat/AttackReceiver.h
+0	0	1	1	10	/workspace/src/combat/AttackStrategy.h
+0	0	13	1	92	/workspace/src/combat/CombatEvent.h
+0	0	1	1	10	/workspace/src/combat/CombatObserver.h
+2	2	3	11	9	/workspace/src/combat/CombatSubject.h(11): CombatSubject::attachObserver
+1	1	2	21	7	/workspace/src/combat/CombatSubject.h(21): CombatSubject::detachObserver
+2	2	2	30	7	/workspace/src/combat/CombatSubject.h(30): CombatSubject::notifyObservers
+5	5	8	1	40	/workspace/src/combat/CombatSubject.h
+0	0	1	1	8	/workspace/src/combat/Command.h
+1	1	1	3	4	/workspace/src/combat/FireballSkill.cpp(3): FireballSkill::getName
+1	1	1	8	4	/workspace/src/combat/FireballSkill.cpp(8): FireballSkill::getCost
+1	1	1	13	7	/workspace/src/combat/FireballSkill.cpp(13): FireballSkill::calculateDamage
+3	3	6	1	19	/workspace/src/combat/FireballSkill.cpp
+0	0	3	1	11	/workspace/src/combat/FireballSkill.h
+1	1	1	3	4	/workspace/src/combat/MagicAttackStrategy.cpp(3): MagicAttackStrategy::calculateDamage
+1	1	2	1	6	/workspace/src/combat/MagicAttackStrategy.cpp
+0	0	0	1	9	/workspace/src/combat/MagicAttackStrategy.h
+1	1	1	3	4	/workspace/src/combat/MeleeAttackStrategy.cpp(3): MeleeAttackStrategy::calculateDamage
+1	1	2	1	6	/workspace/src/combat/MeleeAttackStrategy.cpp
+0	0	0	1	9	/workspace/src/combat/MeleeAttackStrategy.h
+1	1	1	5	4	/workspace/src/combat/PoisonArrowSkill.cpp(5): PoisonArrowSkill::getName
+1	1	1	10	4	/workspace/src/combat/PoisonArrowSkill.cpp(10): PoisonArrowSkill::getCost
+1	1	1	15	7	/workspace/src/combat/PoisonArrowSkill.cpp(15): PoisonArrowSkill::calculateDamage
+1	1	1	23	4	/workspace/src/combat/PoisonArrowSkill.cpp(23): PoisonArrowSkill::appliesPoison
+4	4	8	1	26	/workspace/src/combat/PoisonArrowSkill.cpp
+0	0	3	1	12	/workspace/src/combat/PoisonArrowSkill.h
+1	1	3	5	9	/workspace/src/combat/PoisonDecorator.cpp(5): PoisonDecorator::PoisonDecorator
+1	1	1	15	4	/workspace/src/combat/PoisonDecorator.cpp(15): PoisonDecorator::getName
+1	1	1	20	4	/workspace/src/combat/PoisonDecorator.cpp(20): PoisonDecorator::getHp
+1	1	1	25	4	/workspace/src/combat/PoisonDecorator.cpp(25): PoisonDecorator::getAttack
+1	1	1	30	4	/workspace/src/combat/PoisonDecorator.cpp(30): PoisonDecorator::getDefense
+1	1	1	35	4	/workspace/src/combat/PoisonDecorator.cpp(35): PoisonDecorator::getXp
+1	1	1	40	4	/workspace/src/combat/PoisonDecorator.cpp(40): PoisonDecorator::takeDamage
+1	1	1	45	4	/workspace/src/combat/PoisonDecorator.cpp(45): PoisonDecorator::isAlive
+3	3	6	50	11	/workspace/src/combat/PoisonDecorator.cpp(50): PoisonDecorator::applyTurnEffects
+1	1	1	62	4	/workspace/src/combat/PoisonDecorator.cpp(62): PoisonDecorator::resetDuration
+12	12	27	1	65	/workspace/src/combat/PoisonDecorator.cpp
+0	0	3	1	29	/workspace/src/combat/PoisonDecorator.h
+1	1	1	5	4	/workspace/src/combat/PowerStrikeSkill.cpp(5): PowerStrikeSkill::getName
+1	1	1	10	4	/workspace/src/combat/PowerStrikeSkill.cpp(10): PowerStrikeSkill::getCost
+1	1	1	15	7	/workspace/src/combat/PowerStrikeSkill.cpp(15): PowerStrikeSkill::calculateDamage
+3	3	6	1	21	/workspace/src/combat/PowerStrikeSkill.cpp
+0	0	3	1	11	/workspace/src/combat/PowerStrikeSkill.h
+1	1	1	3	4	/workspace/src/combat/RangedAttackStrategy.cpp(3): RangedAttackStrategy::calculateDamage
+1	1	2	1	6	/workspace/src/combat/RangedAttackStrategy.cpp
+0	0	0	1	9	/workspace/src/combat/RangedAttackStrategy.h
+1	1	1	5	4	/workspace/src/combat/SkillCommand.cpp(5): SkillCommand::SkillCommand
+1	1	1	10	4	/workspace/src/combat/SkillCommand.cpp(10): SkillCommand::execute
+2	2	4	1	13	/workspace/src/combat/SkillCommand.cpp
+0	0	2	1	15	/workspace/src/combat/SkillCommand.h
+1	1	1	10	4	/workspace/src/combat/SkillStrategy.h(10): SkillStrategy::appliesPoison
+1	1	2	1	14	/workspace/src/combat/SkillStrategy.h
+1	1	1	5	4	/workspace/src/combat/UseItemCommand.cpp(5): UseItemCommand::UseItemCommand
+1	1	1	10	4	/workspace/src/combat/UseItemCommand.cpp(10): UseItemCommand::execute
+2	2	4	1	13	/workspace/src/combat/UseItemCommand.cpp
+0	0	2	1	15	/workspace/src/combat/UseItemCommand.h
+1	1	6	10	15	/workspace/src/combat/UseItemReceiver.cpp(10): UseItemReceiver::UseItemReceiver
+7	7	16	26	33	/workspace/src/combat/UseItemReceiver.cpp(26): UseItemReceiver::useItem
+6	6	24	60	43	/workspace/src/combat/UseItemReceiver.cpp(60): UseItemReceiver::useItemByName
+14	14	49	1	102	/workspace/src/combat/UseItemReceiver.cpp
+0	0	3	1	33	/workspace/src/combat/UseItemReceiver.h
+1	1	1	3	4	/workspace/src/core/Archer.cpp(3): Archer::getClass
+1	1	1	8	4	/workspace/src/core/Archer.cpp(8): Archer::getStats
+1	1	1	13	4	/workspace/src/core/Archer.cpp(13): Archer::getClassName
+3	3	6	1	16	/workspace/src/core/Archer.cpp
+0	0	1	1	14	/workspace/src/core/Archer.h
+0	0	1	1	19	/workspace/src/core/Character.h
+1	1	1	3	4	/workspace/src/core/Dragon.cpp(3): Dragon::getName
+1	1	1	8	4	/workspace/src/core/Dragon.cpp(8): Dragon::getHp
+1	1	1	13	4	/workspace/src/core/Dragon.cpp(13): Dragon::getAttack
+1	1	1	18	4	/workspace/src/core/Dragon.cpp(18): Dragon::getDefense
+1	1	1	23	4	/workspace/src/core/Dragon.cpp(23): Dragon::getXp
+2	2	3	28	8	/workspace/src/core/Dragon.cpp(28): Dragon::takeDamage
+1	1	1	37	4	/workspace/src/core/Dragon.cpp(37): Dragon::isAlive
+8	8	16	1	40	/workspace/src/core/Dragon.cpp
+0	0	1	1	18	/workspace/src/core/Dragon.h
+1	1	1	3	4	/workspace/src/core/Elixir.cpp(3): Elixir::getName
+1	1	2	1	6	/workspace/src/core/Elixir.cpp
+0	0	0	1	9	/workspace/src/core/Elixir.h
+1	1	1	17	4	/workspace/src/core/Enemy.h(17): Enemy::applyTurnEffects
+1	1	2	1	21	/workspace/src/core/Enemy.h
+0	0	1	1	13	/workspace/src/core/GameRules.h
+1	1	1	3	4	/workspace/src/core/Goblin.cpp(3): Goblin::getName
+1	1	1	8	4	/workspace/src/core/Goblin.cpp(8): Goblin::getHp
+1	1	1	13	4	/workspace/src/core/Goblin.cpp(13): Goblin::getAttack
+1	1	1	18	4	/workspace/src/core/Goblin.cpp(18): Goblin::getDefense
+1	1	1	23	4	/workspace/src/core/Goblin.cpp(23): Goblin::getXp
+2	2	3	28	8	/workspace/src/core/Goblin.cpp(28): Goblin::takeDamage
+1	1	1	37	4	/workspace/src/core/Goblin.cpp(37): Goblin::isAlive
+8	8	16	1	40	/workspace/src/core/Goblin.cpp
+0	0	1	1	18	/workspace/src/core/Goblin.h
+1	1	1	6	4	/workspace/src/core/Inventory.cpp(6): Inventory::add
+1	1	1	11	4	/workspace/src/core/Inventory.cpp(11): Inventory::clear
+2	2	6	16	17	/workspace/src/core/Inventory.cpp(16): Inventory::removeFirst
+1	1	2	34	10	/workspace/src/core/Inventory.cpp(34): Inventory::contains
+2	2	5	45	12	/workspace/src/core/Inventory.cpp(45): Inventory::getNames
+7	7	20	1	56	/workspace/src/core/Inventory.cpp
+0	0	1	1	20	/workspace/src/core/Inventory.h
+0	0	1	1	8	/workspace/src/core/Item.h
+1	1	1	3	4	/workspace/src/core/Mage.cpp(3): Mage::getClass
+1	1	1	8	4	/workspace/src/core/Mage.cpp(8): Mage::getStats
+1	1	1	13	4	/workspace/src/core/Mage.cpp(13): Mage::getClassName
+3	3	6	1	16	/workspace/src/core/Mage.cpp
+0	0	1	1	14	/workspace/src/core/Mage.h
+1	1	1	3	4	/workspace/src/core/Orc.cpp(3): Orc::getName
+1	1	1	8	4	/workspace/src/core/Orc.cpp(8): Orc::getHp
+1	1	1	13	4	/workspace/src/core/Orc.cpp(13): Orc::getAttack
+1	1	1	18	4	/workspace/src/core/Orc.cpp(18): Orc::getDefense
+1	1	1	23	4	/workspace/src/core/Orc.cpp(23): Orc::getXp
+2	2	3	28	8	/workspace/src/core/Orc.cpp(28): Orc::takeDamage
+1	1	1	37	4	/workspace/src/core/Orc.cpp(37): Orc::isAlive
+8	8	16	1	40	/workspace/src/core/Orc.cpp
+0	0	1	1	18	/workspace/src/core/Orc.h
+1	1	1	3	4	/workspace/src/core/Potion.cpp(3): Potion::getName
+1	1	2	1	6	/workspace/src/core/Potion.cpp
+0	0	0	1	9	/workspace/src/core/Potion.h
+0	0	1	1	11	/workspace/src/core/Stats.h
+1	1	1	3	4	/workspace/src/core/Sword.cpp(3): Sword::getName
+1	1	2	1	6	/workspace/src/core/Sword.cpp
+0	0	0	1	9	/workspace/src/core/Sword.h
+1	1	1	3	4	/workspace/src/core/Warrior.cpp(3): Warrior::getClass
+1	1	1	8	4	/workspace/src/core/Warrior.cpp(8): Warrior::getStats
+1	1	1	13	4	/workspace/src/core/Warrior.cpp(13): Warrior::getClassName
+3	3	6	1	16	/workspace/src/core/Warrior.cpp
+0	0	1	1	14	/workspace/src/core/Warrior.h
+1	1	1	5	4	/workspace/src/factory/character/ArcherFactory.cpp(5): ArcherFactory::create
+1	1	2	1	8	/workspace/src/factory/character/ArcherFactory.cpp
+0	0	0	1	9	/workspace/src/factory/character/ArcherFactory.h
+0	0	1	1	12	/workspace/src/factory/character/CharacterFactory.h
+1	1	1	5	4	/workspace/src/factory/character/MageFactory.cpp(5): MageFactory::create
+1	1	2	1	8	/workspace/src/factory/character/MageFactory.cpp
+0	0	0	1	9	/workspace/src/factory/character/MageFactory.h
+1	1	1	5	4	/workspace/src/factory/character/WarriorFactory.cpp(5): WarriorFactory::create
+1	1	2	1	8	/workspace/src/factory/character/WarriorFactory.cpp
+0	0	0	1	9	/workspace/src/factory/character/WarriorFactory.h
+1	1	1	5	4	/workspace/src/factory/enemy/DragonFactory.cpp(5): DragonFactory::create
+1	1	2	1	8	/workspace/src/factory/enemy/DragonFactory.cpp
+0	0	0	1	9	/workspace/src/factory/enemy/DragonFactory.h
+0	0	1	1	12	/workspace/src/factory/enemy/EnemyFactory.h
+1	1	1	5	4	/workspace/src/factory/enemy/GoblinFactory.cpp(5): GoblinFactory::create
+1	1	2	1	8	/workspace/src/factory/enemy/GoblinFactory.cpp
+0	0	0	1	9	/workspace/src/factory/enemy/GoblinFactory.h
+1	1	1	5	4	/workspace/src/factory/enemy/OrcFactory.cpp(5): OrcFactory::create
+1	1	2	1	8	/workspace/src/factory/enemy/OrcFactory.cpp
+0	0	0	1	9	/workspace/src/factory/enemy/OrcFactory.h
+1	1	1	5	4	/workspace/src/factory/item/ElixirFactory.cpp(5): ElixirFactory::create
+1	1	2	1	8	/workspace/src/factory/item/ElixirFactory.cpp
+0	0	0	1	9	/workspace/src/factory/item/ElixirFactory.h
+0	0	1	1	12	/workspace/src/factory/item/ItemFactory.h
+1	1	1	5	4	/workspace/src/factory/item/PotionFactory.cpp(5): PotionFactory::create
+1	1	2	1	8	/workspace/src/factory/item/PotionFactory.cpp
+0	0	0	1	9	/workspace/src/factory/item/PotionFactory.h
+1	1	1	5	4	/workspace/src/factory/item/SwordFactory.cpp(5): SwordFactory::create
+1	1	2	1	8	/workspace/src/factory/item/SwordFactory.cpp
+0	0	0	1	9	/workspace/src/factory/item/SwordFactory.h
+1	1	2	5	5	/workspace/src/main.cpp(5): main
+1	1	3	1	9	/workspace/src/main.cpp
+1	1	1	8	4	/workspace/src/ui/ConsoleCombatObserver.cpp(8): ConsoleCombatObserver::ConsoleCombatObserver
+13	13	26	13	70	/workspace/src/ui/ConsoleCombatObserver.cpp(13): ConsoleCombatObserver::onCombatEvent
+14	14	29	1	82	/workspace/src/ui/ConsoleCombatObserver.cpp
+0	0	4	1	15	/workspace/src/ui/ConsoleCombatObserver.h
+1	1	2	7	4	/workspace/src/ui/ConsoleUI.cpp(7): ConsoleUI::ConsoleUI
+1	1	1	12	4	/workspace/src/ui/ConsoleUI.cpp(12): ConsoleUI::showTitle
+1	1	1	17	6	/workspace/src/ui/ConsoleUI.cpp(17): ConsoleUI::showMainMenu
+1	1	1	24	8	/workspace/src/ui/ConsoleUI.cpp(24): ConsoleUI::showClassMenu
+1	1	1	33	4	/workspace/src/ui/ConsoleUI.cpp(33): ConsoleUI::showClassSelected
+1	1	1	38	12	/workspace/src/ui/ConsoleUI.cpp(38): ConsoleUI::showExplorationMenu
+1	1	1	51	4	/workspace/src/ui/ConsoleUI.cpp(51): ConsoleUI::showNoEnemy
+1	1	1	56	4	/workspace/src/ui/ConsoleUI.cpp(56): ConsoleUI::showEnemyBlocksPath
+1	1	1	61	8	/workspace/src/ui/ConsoleUI.cpp(61): ConsoleUI::showAttack
+1	1	1	70	4	/workspace/src/ui/ConsoleUI.cpp(70): ConsoleUI::showEnemyDefeated
+1	1	1	75	5	/workspace/src/ui/ConsoleUI.cpp(75): ConsoleUI::showEnemyAttack
+1	1	1	81	4	/workspace/src/ui/ConsoleUI.cpp(81): ConsoleUI::showPlayerDefeated
+1	1	1	86	4	/workspace/src/ui/ConsoleUI.cpp(86): ConsoleUI::showFled
+1	1	1	91	4	/workspace/src/ui/ConsoleUI.cpp(91): ConsoleUI::showCannotFlee
+1	1	1	96	5	/workspace/src/ui/ConsoleUI.cpp(96): ConsoleUI::showXpGained
+1	1	1	102	12	/workspace/src/ui/ConsoleUI.cpp(102): ConsoleUI::showLevelUp
+1	1	1	115	5	/workspace/src/ui/ConsoleUI.cpp(115): ConsoleUI::showSkillUsed
+1	1	1	121	5	/workspace/src/ui/ConsoleUI.cpp(121): ConsoleUI::showNotEnoughMp
+1	1	1	127	5	/workspace/src/ui/ConsoleUI.cpp(127): ConsoleUI::showPoisonApplied
+1	1	1	133	8	/workspace/src/ui/ConsoleUI.cpp(133): ConsoleUI::showPoisonTick
+1	1	1	142	6	/workspace/src/ui/ConsoleUI.cpp(142): ConsoleUI::showVictory
+1	1	1	149	6	/workspace/src/ui/ConsoleUI.cpp(149): ConsoleUI::showGameOver
+2	2	6	156	10	/workspace/src/ui/ConsoleUI.cpp(156): ConsoleUI::showItemMenu
+1	1	1	167	4	/workspace/src/ui/ConsoleUI.cpp(167): ConsoleUI::showNoItem
+1	1	1	172	4	/workspace/src/ui/ConsoleUI.cpp(172): ConsoleUI::showUnknownItem
+1	1	1	177	4	/workspace/src/ui/ConsoleUI.cpp(177): ConsoleUI::showItemAtFullHealth
+1	1	1	182	5	/workspace/src/ui/ConsoleUI.cpp(182): ConsoleUI::showItemUsed
+1	1	1	188	5	/workspace/src/ui/ConsoleUI.cpp(188): ConsoleUI::showSwordEquipped
+1	1	1	194	5	/workspace/src/ui/ConsoleUI.cpp(194): ConsoleUI::showElixirUsed
+1	1	1	200	4	/workspace/src/ui/ConsoleUI.cpp(200): ConsoleUI::showElixirAlreadyActive
+1	1	1	205	4	/workspace/src/ui/ConsoleUI.cpp(205): ConsoleUI::showElixirExpired
+1	1	1	210	4	/workspace/src/ui/ConsoleUI.cpp(210): ConsoleUI::showRoom
+1	1	1	215	4	/workspace/src/ui/ConsoleUI.cpp(215): ConsoleUI::showEnemyAppeared
+1	1	1	220	4	/workspace/src/ui/ConsoleUI.cpp(220): ConsoleUI::showEmptyRoom
+1	1	1	225	4	/workspace/src/ui/ConsoleUI.cpp(225): ConsoleUI::showItemFound
+3	3	6	230	14	/workspace/src/ui/ConsoleUI.cpp(230): ConsoleUI::showInventory
+2	2	4	245	28	/workspace/src/ui/ConsoleUI.cpp(245): ConsoleUI::showStatus
+1	1	1	274	4	/workspace/src/ui/ConsoleUI.cpp(274): ConsoleUI::showInvalidChoice
+1	1	1	279	4	/workspace/src/ui/ConsoleUI.cpp(279): ConsoleUI::showInputEnded
+4	4	12	284	25	/workspace/src/ui/ConsoleUI.cpp(284): ConsoleUI::readChoice
+47	47	105	1	308	/workspace/src/ui/ConsoleUI.cpp
+0	0	1	1	73	/workspace/src/ui/ConsoleUI.h
